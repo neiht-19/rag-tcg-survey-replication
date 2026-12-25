@@ -90,10 +90,11 @@ rag-tcg-survey-replication/
 
 ```bibtex
 @misc{phan2026ragtcgsurvey,
-  author       = {Phan, Vi{\^e}t Thi{\^e}n and L{\^e}, Tr{\^a}n Quang Th{\u{a}}ng and T{\^o}, Quang Tr{\u{u}}{\`o}ng and {\DJ}{\u{a}}ng, Tr{\^a}n Thi{\^e}n and H{\^o}, {\DJ}{\`i}nh Ph{\u{u}}{\'o}c Th{\d{i}}nh and Nguy{\^e}n, Th{\d{i}} Thanh Tr{\'u}c},
-  title        = {RAG-Based Test Case Generation Using Software Requirements: A Systematic Survey (Replication Package)},
+  author       = {Phan, Viet Thien and Le, Tran Quang Thang and To, Quang Truong and Dang, Tran Thien and Ho, Dinh Phuoc Thinh and Nguyen, Thi Thanh Truc},
+  title        = {{RAG}-Based Test Case Generation Using Software Requirements: A Systematic Survey (Replication Package)},
   year         = {2026},
-  institution  = {University of Information Technology (UIT), VNU-HCM},
+  howpublished = {GitHub Repository, University of Information Technology (UIT), VNU-HCM},
+  url          = {https://github.com/neiht-19/rag-tcg-survey-replication},
   note         = {SE113 Software Testing Systematic Survey Replication Package}
 }
 ```
