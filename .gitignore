@@ -1,0 +1,21 @@
+# Office / OS temporary files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+latex_ieeetran/*.pdf
+
+# Environment / secrets
+.env
+.env.*

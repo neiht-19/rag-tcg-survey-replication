@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this replication package or taxonomy dataset, please cite it as below."
+title: "RAG-Based Test Case Generation Using Software Requirements: A Systematic Survey (Replication Package)"
+type: dataset
+date-released: 2026-12-14
+authors:
+  - family-names: Phan
+    given-names: Viet Thien
+    email: 24521666@gm.uit.edu.vn
+    affiliation: "University of Information Technology (UIT), VNU-HCM"
+  - family-names: Le
+    given-names: Tran Quang Thang
+    affiliation: "University of Information Technology (UIT), VNU-HCM"
+  - family-names: To
+    given-names: Quang Truong
+    affiliation: "University of Information Technology (UIT), VNU-HCM"
+  - family-names: Dang
+    given-names: Tran Thien
+    affiliation: "University of Information Technology (UIT), VNU-HCM"
+  - family-names: Ho
+    given-names: Dinh Phuoc Thinh
+    affiliation: "University of Information Technology (UIT), VNU-HCM"
+  - family-names: Nguyen
+    given-names: Thi Thanh Truc
+    affiliation: "University of Information Technology (UIT), VNU-HCM"
+keywords:
+  - Retrieval-Augmented Generation
+  - Test Case Generation
+  - Software Requirements
+  - Requirements-Based Testing
+  - Systematic Survey
+  - PRISMA
