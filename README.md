@@ -13,7 +13,7 @@ This repository contains the complete, auditable **Replication Package** accompa
 > **Affiliation:** Faculty of Software Engineering, University of Information Technology (UIT), VNU-HCM  
 > **Search Cutoff & Live DOI Audit Date:** December 14, 2026
 
-> **Scope Note:** This work is a **Systematic Survey / Vision Paper** (not an empirical tool-building study). Therefore, this repository provides the **PRISMA screening records, QA1–QA6 quality assessment, taxonomy matrices (`R×K` & `K×O`), 37/37 live-verified bibliographic records, camera-ready & double-blind manuscripts (LaTeX + Word), 300-DPI figures, and presentation slides**.
+> **Scope Note:** This work is a **Systematic Survey / Vision Paper** (not an empirical tool-building study). Therefore, this repository provides the **PRISMA screening records, QA1–QA6 quality assessment, taxonomy matrices (`R×K` & `K×O`), 37/37 live-verified bibliographic records, camera-ready & double-blind manuscripts (LaTeX + Word), 300-DPI figures, and presentation slides**. An optional **Proof-of-Concept (PoC) Companion Demo** is included in `demo/` solely to illustrate the RAG-TCG pipeline live on Group 4's RMS SRS v2.0 (separate from the 25-study PRISMA corpus).
 
 ---
 
@@ -26,6 +26,13 @@ rag-tcg-survey-replication/
 ├── data/
 │   ├── Replication_Package_RAG_TCG_Survey.xlsx      # 6-sheet formula-driven PRISMA, QA1–QA6, Core 25, R×K/K×O, 37 DOI audit
 │   └── Screening_and_Cohen_Kappa_Workbook.xlsx      # Two-pass self-audit + open External_Rater_2 column with live Kappa formulas
+├── demo/                                            # Optional Proof-of-Concept RAG-TCG Companion Web Demo (zero dependencies, Node.js)
+│   ├── server.mjs                                   # Local HTTP server (http://127.0.0.1:4173)
+│   ├── rag-engine.mjs                               # Hybrid BM25 + TF-IDF Cosine + RRF retriever, Offline/Gemini/OpenAI generator, Table VII metrics
+│   ├── rag-engine.test.mjs                          # Node built-in unit tests (4/4 passing)
+│   ├── corpus/rms_srs_v2.md                         # Group 4 RMS SRS v2.0 knowledge base (16 semantic chunks)
+│   ├── public/                                      # Interactive Web UI (Non-RAG vs RAG comparison, CSV/JSON/JUnit 5 export)
+│   └── HUONG_DAN_DEMO.md                            # 4-minute live presentation script & Q&A guide (Vietnamese)
 ├── latex_ieeetran/
 │   ├── main.tex                                     # Camera-ready IEEEtran 2-column LaTeX source
 │   ├── main_blind.tex                               # Double-blind anonymized IEEEtran LaTeX source
@@ -83,6 +90,12 @@ rag-tcg-survey-replication/
    - **Honesty & Open-Science Disclosure:** Literature screening, QA1–QA6 scoring, and taxonomy extraction were performed solo by the lead curator. We **do not fabricate a dual-rater Cohen's Kappa ($\kappa$) value**; instead, we report a two-pass temporal self-audit (`100%` Pass 1 vs. Pass 2 consistency) and provide an open `External_Rater_2` column with live $\kappa$ formulas for independent verification.
 3. **Compile the IEEEtran LaTeX Manuscript (Overleaf or Local TeX Live):**
    - Upload `latex_ieeetran/` to Overleaf (or run `pdflatex` + `bibtex`) using `main.tex` (camera-ready) or `main_blind.tex` (double-blind review).
+4. **Run the Optional Proof-of-Concept Companion Demo (Node.js 18+, zero dependencies):**
+   ```powershell
+   node --test demo/rag-engine.test.mjs
+   node demo/server.mjs
+   # Open http://127.0.0.1:4173 (see demo/HUONG_DAN_DEMO.md for the 4-minute presentation script)
+   ```
 
 ---
 

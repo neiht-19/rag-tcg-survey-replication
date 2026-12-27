@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG-TCG Companion Demo — SE113 Group 4 (UIT)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>RAG-TCG Interactive Companion Demo</h1>
+        <p>RAG-Based Test Case Generation Using Software Requirements · SE113 Group 4 (UIT, VNU-HCM)</p>
+      </div>
+      <div class="topbar-right">
+        <span id="kb-pill" class="pill pill-kb">Đang tải SRS Knowledge Base...</span>
+        <button id="toggle-corpus-btn" class="btn btn-light" type="button">Quản lý / Tải SRS khác</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="honesty-banner">
+        <strong>Proof-of-Concept (PoC) Companion Demo:</strong> Minh họa trực quan pipeline
+        <strong>Retrieve → Ground → Generate → Verify</strong> (Hình 1 &amp; Hình 8 trong bài báo Systematic Survey) trên tài liệu
+        <strong>SRS RMS v2.0</strong> thật của Nhóm 4 (tách biệt với tập 25 bài PRISMA). Hỗ trợ chạy
+        <strong>Offline Grounded Engine (không cần API key)</strong> hoặc nối <strong>Gemini / OpenAI API thật</strong>.
+      </div>
+
+      <!-- Custom SRS Drawer -->
+      <section id="corpus-drawer" class="corpus-drawer">
+        <div class="card-header">
+          <h2 class="card-title">Kho tri thức SRS (Knowledge Base Ingestion &amp; Chunking)</h2>
+          <div class="export-bar">
+            <label class="btn btn-outline" style="margin:0;">
+              Tải file .md / .txt
+              <input id="srs-file-input" type="file" accept=".md,.txt" style="display:none;" />
+            </label>
+            <button id="reset-corpus-btn" class="btn btn-outline" type="button">Khôi phục SRS RMS v2.0</button>
+            <button id="save-corpus-btn" class="btn btn-primary" type="button">Lập chỉ mục lại (Re-index)</button>
+          </div>
+        </div>
+        <textarea id="corpus-editor" rows="8" placeholder="Dán tài liệu SRS (.md / .txt) của bạn vào đây..."></textarea>
+        <div id="corpus-status" style="margin-top:8px; font-size:0.84rem; color:#047857;"></div>
+      </section>
+
+      <!-- Query & Controls Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Chọn kịch bản mẫu hoặc nhập Yêu cầu phần mềm cần sinh Test Case</h2>
+          <span id="active-mode-badge" class="badge badge-high">Sẵn sàng</span>
+        </div>
+
+        <div id="preset-row" class="preset-row"></div>
+
+        <label class="field-label" for="query-input">Truy vấn yêu cầu (Software Requirement / Use Case Query)</label>
+        <textarea id="query-input" rows="3" placeholder="Nhập yêu cầu hoặc Use Case cần sinh test case..."></textarea>
+
+        <div class="controls-grid">
+          <div>
+            <label class="field-label" for="strategy-select">Chiến lược truy xuất (R–K–O Taxonomy)</label>
+            <select id="strategy-select">
+              <option value="hybrid">Hybrid RRF + Entity Boost (BM25 + Vector + UC/BR Graph)</option>
+              <option value="bm25">Sparse Retrieval (BM25 Lexical Only)</option>
+              <option value="vector">Vector TF-IDF Cosine Similarity</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="topk-select">Số đoạn SRS truy xuất (Top-K)</label>
+            <select id="topk-select">
+              <option value="3">Top-3 Chunks</option>
+              <option value="4" selected>Top-4 Chunks (Khuyên dùng)</option>
+              <option value="5">Top-5 Chunks</option>
+              <option value="6">Top-6 Chunks</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="mode-select">Chế độ sinh Test Case</label>
+            <select id="mode-select">
+              <option value="offline">Offline Grounded Engine (0 API Key — Ổn định demo)</option>
+              <option value="gemini">Live Gemini API (Cần Gemini API Key)</option>
+              <option value="openai">Live OpenAI API (Cần OpenAI API Key)</option>
+            </select>
+          </div>
+          <div>
+            <button id="run-btn" class="btn btn-primary" style="width:100%;" type="button">
+              ▶ Chạy RAG-TCG &amp; So sánh Non-RAG vs. RAG
+            </button>
+          </div>
+        </div>
+
+        <div id="llm-config" class="llm-config">
+          <div>
+            <label class="field-label" for="api-key-input">API Key (chỉ giữ trên RAM trình duyệt, không lưu ra file)</label>
+            <input id="api-key-input" type="password" placeholder="Dán API key nếu muốn gọi LLM trực tiếp..." />
+          </div>
+          <div>
+            <label class="field-label" for="model-input">Tên Model</label>
+            <input id="model-input" type="text" value="gemini-2.5-flash" />
+          </div>
+        </div>
+      </section>
+
+      <div id="warning-box" class="warning-box hidden"></div>
+
+      <!-- Results Section -->
+      <div id="results-root" class="hidden">
+        <!-- KPI Strip (Table VII of Paper) -->
+        <section class="kpi-grid" aria-label="Evaluation Metrics">
+          <div class="kpi-card">
+            <div class="kpi-label">Recall@K (Retrieval)</div>
+            <div id="kpi-recall" class="kpi-value">—</div>
+            <div class="kpi-sub">Độ phủ UC/BR mục tiêu trong Top-K</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">MRR (Ranking)</div>
+            <div id="kpi-mrr" class="kpi-value">—</div>
+            <div class="kpi-sub">Thứ hạng đoạn SRS đúng đầu tiên</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Grounding Faithfulness</div>
+            <div id="kpi-faith" class="kpi-value emerald">—</div>
+            <div class="kpi-sub">Tỷ lệ TC có trích dẫn xác thực từ SRS</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Requirement Coverage (RCR)</div>
+            <div id="kpi-rcr" class="kpi-value emerald">—</div>
+            <div class="kpi-sub">Tỷ lệ đoạn Top-K được phủ test case</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">SRS Constraints Grounded</div>
+            <div id="kpi-constraints" class="kpi-value">—</div>
+            <div class="kpi-sub">Biên số / HTTP / trạng thái rút ra từ SRS</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Latency (Retrieve + Gen)</div>
+            <div id="kpi-latency" class="kpi-value">—</div>
+            <div class="kpi-sub">Thời gian xử lý pipeline</div>
+          </div>
+        </section>
+
+        <!-- Stage 1: Retrieved Chunks -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. Giai đoạn Truy xuất (Stage 1 — Top-K Retrieved SRS Chunks)</h2>
+            <span id="retrieve-summary" style="font-size:0.84rem; color:#475569;"></span>
+          </div>
+          <div id="chunks-grid" class="chunks-grid"></div>
+        </section>
+
+        <!-- Stage 2: Side-by-Side Comparison -->
+        <section class="compare-grid">
+          <div class="card col-nonrag">
+            <div class="card-header">
+              <h2 class="card-title">3A. Không dùng RAG (Non-RAG Baseline)</h2>
+              <span class="badge badge-crit">Rủi ro Hallucination / Sai biên</span>
+            </div>
+            <ul id="nonrag-flaws" class="flaw-list"></ul>
+            <div id="nonrag-list"></div>
+          </div>
+
+          <div class="card col-rag">
+            <div class="card-header">
+              <h2 class="card-title">3B. Có dùng RAG (RAG-Grounded Test Cases)</h2>
+              <div class="export-bar">
+                <button id="export-csv-btn" class="btn btn-outline" type="button">⬇ Excel CSV</button>
+                <button id="export-json-btn" class="btn btn-outline" type="button">⬇ JSON</button>
+                <button id="preview-junit-btn" class="btn btn-outline" type="button">{ } JUnit 5 (.java)</button>
+              </div>
+            </div>
+            <div id="rag-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- JUnit 5 Preview Modal -->
+    <div id="junit-modal" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-head">
+          <strong>Khung JUnit 5 tự động sinh từ kết quả RAG (RagGeneratedTest.java)</strong>
+          <div class="export-bar">
+            <button id="download-junit-btn" class="btn btn-primary" style="padding:6px 12px; font-size:0.82rem;" type="button">⬇ Tải file .java</button>
+            <button id="close-junit-btn" class="btn btn-outline" type="button">Đóng</button>
+          </div>
+        </div>
+        <pre id="junit-code-view" class="modal-body"></pre>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
