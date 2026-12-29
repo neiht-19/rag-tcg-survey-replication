@@ -19,3 +19,6 @@ latex_ieeetran/*.pdf
 # Environment / secrets
 .env
 .env.*
+
+__pycache__/
+*.pyc
