@@ -1,0 +1,1478 @@
+{
+  "meta": {
+    "corpus": "RMS SRS v2.0 Baseline (rms_srs_v2.md)",
+    "chunksCount": 17,
+    "graphNodes": 17,
+    "graphEdges": 37,
+    "queriesCount": 10,
+    "totalGoldConstraints": 29,
+    "l3AuditTotals": {
+      "prunedDistractors": 11,
+      "repairedConstraints": 5
+    },
+    "executedAt": "2026-12-29T05:40:30.039Z",
+    "deterministic": true
+  },
+  "summaries": [
+    {
+      "configId": "A0_NonRAG",
+      "label": "A0: Non-RAG Generic Baseline (K1)",
+      "recallAt4": 0,
+      "precisionAt4": 0,
+      "mrr": 0,
+      "faithfulness": 0.24,
+      "testPrecision": 1,
+      "specDriftRate": 1,
+      "rcr": 0,
+      "rtmTraceability": 0,
+      "avgTechDiversity": 1,
+      "avgTestCases": 1.2,
+      "avgLatencyMs": 0.038
+    },
+    {
+      "configId": "A1_BM25",
+      "label": "A1: Sparse BM25 Flat RAG (K3-Lex)",
+      "recallAt4": 0.8833,
+      "precisionAt4": 0.5,
+      "mrr": 1,
+      "faithfulness": 0.8333,
+      "testPrecision": 0.6667,
+      "specDriftRate": 0.3333,
+      "rcr": 0.625,
+      "rtmTraceability": 1,
+      "avgTechDiversity": 2,
+      "avgTestCases": 3,
+      "avgLatencyMs": 4.284
+    },
+    {
+      "configId": "A2_Vector",
+      "label": "A2: Vector Cosine Flat RAG (K3-Vec)",
+      "recallAt4": 0.9333,
+      "precisionAt4": 0.525,
+      "mrr": 1,
+      "faithfulness": 0.85,
+      "testPrecision": 0.7,
+      "specDriftRate": 0.3,
+      "rcr": 0.625,
+      "rtmTraceability": 1,
+      "avgTechDiversity": 2,
+      "avgTestCases": 3,
+      "avgLatencyMs": 1.505
+    },
+    {
+      "configId": "A3_L1L2",
+      "label": "A3: L1 (GraphRAG) + L2 (ISTQB), No L3",
+      "recallAt4": 0.9333,
+      "precisionAt4": 0.525,
+      "mrr": 1,
+      "faithfulness": 0.8445,
+      "testPrecision": 0.6891,
+      "specDriftRate": 0.3109,
+      "rcr": 0.9333,
+      "rtmTraceability": 1,
+      "avgTechDiversity": 4.1,
+      "avgTestCases": 6.2,
+      "avgLatencyMs": 1.994
+    },
+    {
+      "configId": "A4_Full3L",
+      "label": "A4: Full 3-Layer PoC (L1+L2+L3 Reviewer)",
+      "recallAt4": 0.9333,
+      "precisionAt4": 0.525,
+      "mrr": 1,
+      "faithfulness": 0.8957,
+      "testPrecision": 0.7914,
+      "specDriftRate": 0.2086,
+      "rcr": 0.9667,
+      "rtmTraceability": 1,
+      "avgTechDiversity": 3.7,
+      "avgTestCases": 5.6,
+      "avgLatencyMs": 1.531
+    }
+  ],
+  "statsComparisons": [
+    {
+      "comparison": "A4_Full3L vs A0_NonRAG",
+      "metric": "rcr",
+      "mean1": 0.9667,
+      "mean2": 0,
+      "deltaMean": 0.9667,
+      "wilcoxonP": 0.001953,
+      "nNonZero": 10,
+      "cliffsDelta": 1,
+      "pairedCohensD": 9.1716
+    },
+    {
+      "comparison": "A4_Full3L vs A0_NonRAG",
+      "metric": "faithfulness",
+      "mean1": 0.8957,
+      "mean2": 0.24,
+      "deltaMean": 0.6557,
+      "wilcoxonP": 0.001953,
+      "nNonZero": 10,
+      "cliffsDelta": 1,
+      "pairedCohensD": 3.7321
+    },
+    {
+      "comparison": "A4_Full3L vs A1_BM25",
+      "metric": "recallAt4",
+      "mean1": 0.9333,
+      "mean2": 0.8833,
+      "deltaMean": 0.05,
+      "wilcoxonP": 1,
+      "nNonZero": 1,
+      "cliffsDelta": 0.12,
+      "pairedCohensD": 0.3162
+    },
+    {
+      "comparison": "A4_Full3L vs A1_BM25",
+      "metric": "rcr",
+      "mean1": 0.9667,
+      "mean2": 0.625,
+      "deltaMean": 0.3417,
+      "wilcoxonP": 0.015625,
+      "nNonZero": 7,
+      "cliffsDelta": 0.72,
+      "pairedCohensD": 1.0669
+    },
+    {
+      "comparison": "A4_Full3L vs A1_BM25",
+      "metric": "faithfulness",
+      "mean1": 0.8957,
+      "mean2": 0.8333,
+      "deltaMean": 0.0624,
+      "wilcoxonP": 0.0625,
+      "nNonZero": 7,
+      "cliffsDelta": 0.35,
+      "pairedCohensD": 0.7125
+    },
+    {
+      "comparison": "A4_Full3L vs A2_Vector",
+      "metric": "recallAt4",
+      "mean1": 0.9333,
+      "mean2": 0.9333,
+      "deltaMean": 0,
+      "wilcoxonP": 1,
+      "nNonZero": 0,
+      "cliffsDelta": 0,
+      "pairedCohensD": 0
+    },
+    {
+      "comparison": "A4_Full3L vs A2_Vector",
+      "metric": "rcr",
+      "mean1": 0.9667,
+      "mean2": 0.625,
+      "deltaMean": 0.3417,
+      "wilcoxonP": 0.015625,
+      "nNonZero": 7,
+      "cliffsDelta": 0.72,
+      "pairedCohensD": 1.0669
+    },
+    {
+      "comparison": "A4_Full3L vs A2_Vector",
+      "metric": "faithfulness",
+      "mean1": 0.8957,
+      "mean2": 0.85,
+      "deltaMean": 0.0457,
+      "wilcoxonP": 0.140625,
+      "nNonZero": 7,
+      "cliffsDelta": 0.29,
+      "pairedCohensD": 0.6055
+    },
+    {
+      "comparison": "A4_Full3L vs A3_L1L2",
+      "metric": "faithfulness",
+      "mean1": 0.8957,
+      "mean2": 0.8445,
+      "deltaMean": 0.0512,
+      "wilcoxonP": 0.03125,
+      "nNonZero": 6,
+      "cliffsDelta": 0.3,
+      "pairedCohensD": 0.8987
+    },
+    {
+      "comparison": "A4_Full3L vs A3_L1L2",
+      "metric": "specDriftRate",
+      "mean1": 0.2086,
+      "mean2": 0.3109,
+      "deltaMean": -0.1024,
+      "wilcoxonP": 0.03125,
+      "nNonZero": 6,
+      "cliffsDelta": -0.3,
+      "pairedCohensD": -0.8985
+    },
+    {
+      "comparison": "A4_Full3L vs A3_L1L2",
+      "metric": "rcr",
+      "mean1": 0.9667,
+      "mean2": 0.9333,
+      "deltaMean": 0.0333,
+      "wilcoxonP": 1,
+      "nNonZero": 1,
+      "cliffsDelta": 0.1,
+      "pairedCohensD": 0.3162
+    }
+  ],
+  "perConfig": {
+    "A0_NonRAG": {
+      "summary": {
+        "configId": "A0_NonRAG",
+        "label": "A0: Non-RAG Generic Baseline (K1)",
+        "recallAt4": 0,
+        "precisionAt4": 0,
+        "mrr": 0,
+        "faithfulness": 0.24,
+        "testPrecision": 1,
+        "specDriftRate": 1,
+        "rcr": 0,
+        "rtmTraceability": 0,
+        "avgTechDiversity": 1,
+        "avgTestCases": 1.2,
+        "avgLatencyMs": 0.038
+      },
+      "perQuery": [
+        {
+          "queryId": "Q01",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C01",
+            "C02",
+            "C03"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0.4,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 2,
+          "latencyMs": 0.172
+        },
+        {
+          "queryId": "Q02",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C04",
+            "C05"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0.5,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 2,
+          "latencyMs": 0.028
+        },
+        {
+          "queryId": "Q03",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C06",
+            "C07"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0.3333,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.021
+        },
+        {
+          "queryId": "Q04",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C09",
+            "C10"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0.3333,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.021
+        },
+        {
+          "queryId": "Q05",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C11",
+            "C08",
+            "C09"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0.3333,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.022
+        },
+        {
+          "queryId": "Q06",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C12",
+            "C13"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.021
+        },
+        {
+          "queryId": "Q07",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C13",
+            "C12",
+            "C14"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.021
+        },
+        {
+          "queryId": "Q08",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C14",
+            "C15"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.026
+        },
+        {
+          "queryId": "Q09",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C16",
+            "C17"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.02
+        },
+        {
+          "queryId": "Q10",
+          "retrievedIds": [],
+          "goldChunks": [
+            "C07",
+            "C17"
+          ],
+          "recallAt4": 0,
+          "precisionAt4": 0,
+          "mrr": 0,
+          "faithfulness": 0.5,
+          "testPrecision": 1,
+          "specDriftRate": 1,
+          "rcr": 0,
+          "rtmTraceability": 0,
+          "techDiversity": 1,
+          "testCaseCount": 1,
+          "latencyMs": 0.029
+        }
+      ]
+    },
+    "A1_BM25": {
+      "summary": {
+        "configId": "A1_BM25",
+        "label": "A1: Sparse BM25 Flat RAG (K3-Lex)",
+        "recallAt4": 0.8833,
+        "precisionAt4": 0.5,
+        "mrr": 1,
+        "faithfulness": 0.8333,
+        "testPrecision": 0.6667,
+        "specDriftRate": 0.3333,
+        "rcr": 0.625,
+        "rtmTraceability": 1,
+        "avgTechDiversity": 2,
+        "avgTestCases": 3,
+        "avgLatencyMs": 4.284
+      },
+      "perQuery": [
+        {
+          "queryId": "Q01",
+          "retrievedIds": [
+            "C03",
+            "C01",
+            "C02",
+            "C10"
+          ],
+          "goldChunks": [
+            "C01",
+            "C02",
+            "C03"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.75,
+          "mrr": 1,
+          "faithfulness": 1,
+          "testPrecision": 1,
+          "specDriftRate": 0,
+          "rcr": 0.75,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 5.449
+        },
+        {
+          "queryId": "Q02",
+          "retrievedIds": [
+            "C04",
+            "C05",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C04",
+            "C05"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.5,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 3.369
+        },
+        {
+          "queryId": "Q03",
+          "retrievedIds": [
+            "C06",
+            "C07",
+            "C11",
+            "C03"
+          ],
+          "goldChunks": [
+            "C06",
+            "C07"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 2.883
+        },
+        {
+          "queryId": "Q04",
+          "retrievedIds": [
+            "C09",
+            "C10",
+            "C05",
+            "C01"
+          ],
+          "goldChunks": [
+            "C09",
+            "C10"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 2.172
+        },
+        {
+          "queryId": "Q05",
+          "retrievedIds": [
+            "C11",
+            "C13",
+            "C08",
+            "C07"
+          ],
+          "goldChunks": [
+            "C11",
+            "C08",
+            "C09"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.936
+        },
+        {
+          "queryId": "Q06",
+          "retrievedIds": [
+            "C12",
+            "C10",
+            "C01",
+            "C11"
+          ],
+          "goldChunks": [
+            "C12",
+            "C13"
+          ],
+          "recallAt4": 0.5,
+          "precisionAt4": 0.25,
+          "mrr": 1,
+          "faithfulness": 0.6667,
+          "testPrecision": 0.3333,
+          "specDriftRate": 0.6667,
+          "rcr": 0.3333,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.963
+        },
+        {
+          "queryId": "Q07",
+          "retrievedIds": [
+            "C13",
+            "C05",
+            "C12",
+            "C15"
+          ],
+          "goldChunks": [
+            "C13",
+            "C12",
+            "C14"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 13.159
+        },
+        {
+          "queryId": "Q08",
+          "retrievedIds": [
+            "C15",
+            "C14",
+            "C13",
+            "C12"
+          ],
+          "goldChunks": [
+            "C14",
+            "C15"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 2.806
+        },
+        {
+          "queryId": "Q09",
+          "retrievedIds": [
+            "C16",
+            "C17",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C16",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 5.968
+        },
+        {
+          "queryId": "Q10",
+          "retrievedIds": [
+            "C17",
+            "C07",
+            "C11",
+            "C06"
+          ],
+          "goldChunks": [
+            "C07",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 3.14
+        }
+      ]
+    },
+    "A2_Vector": {
+      "summary": {
+        "configId": "A2_Vector",
+        "label": "A2: Vector Cosine Flat RAG (K3-Vec)",
+        "recallAt4": 0.9333,
+        "precisionAt4": 0.525,
+        "mrr": 1,
+        "faithfulness": 0.85,
+        "testPrecision": 0.7,
+        "specDriftRate": 0.3,
+        "rcr": 0.625,
+        "rtmTraceability": 1,
+        "avgTechDiversity": 2,
+        "avgTestCases": 3,
+        "avgLatencyMs": 1.505
+      },
+      "perQuery": [
+        {
+          "queryId": "Q01",
+          "retrievedIds": [
+            "C03",
+            "C01",
+            "C02",
+            "C10"
+          ],
+          "goldChunks": [
+            "C01",
+            "C02",
+            "C03"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.75,
+          "mrr": 1,
+          "faithfulness": 1,
+          "testPrecision": 1,
+          "specDriftRate": 0,
+          "rcr": 0.75,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 2.117
+        },
+        {
+          "queryId": "Q02",
+          "retrievedIds": [
+            "C04",
+            "C05",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C04",
+            "C05"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.5,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 2.114
+        },
+        {
+          "queryId": "Q03",
+          "retrievedIds": [
+            "C06",
+            "C07",
+            "C13",
+            "C11"
+          ],
+          "goldChunks": [
+            "C06",
+            "C07"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.276
+        },
+        {
+          "queryId": "Q04",
+          "retrievedIds": [
+            "C09",
+            "C10",
+            "C12",
+            "C05"
+          ],
+          "goldChunks": [
+            "C09",
+            "C10"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.467
+        },
+        {
+          "queryId": "Q05",
+          "retrievedIds": [
+            "C11",
+            "C08",
+            "C04",
+            "C07"
+          ],
+          "goldChunks": [
+            "C11",
+            "C08",
+            "C09"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.303
+        },
+        {
+          "queryId": "Q06",
+          "retrievedIds": [
+            "C12",
+            "C13",
+            "C10",
+            "C08"
+          ],
+          "goldChunks": [
+            "C12",
+            "C13"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.3333,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.311
+        },
+        {
+          "queryId": "Q07",
+          "retrievedIds": [
+            "C13",
+            "C11",
+            "C12",
+            "C05"
+          ],
+          "goldChunks": [
+            "C13",
+            "C12",
+            "C14"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.429
+        },
+        {
+          "queryId": "Q08",
+          "retrievedIds": [
+            "C15",
+            "C14",
+            "C13",
+            "C01"
+          ],
+          "goldChunks": [
+            "C14",
+            "C15"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.172
+        },
+        {
+          "queryId": "Q09",
+          "retrievedIds": [
+            "C16",
+            "C17",
+            "C13",
+            "C11"
+          ],
+          "goldChunks": [
+            "C16",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.465
+        },
+        {
+          "queryId": "Q10",
+          "retrievedIds": [
+            "C07",
+            "C17",
+            "C11",
+            "C06"
+          ],
+          "goldChunks": [
+            "C07",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0,
+          "rtmTraceability": 1,
+          "techDiversity": 2,
+          "testCaseCount": 3,
+          "latencyMs": 1.395
+        }
+      ]
+    },
+    "A3_L1L2": {
+      "summary": {
+        "configId": "A3_L1L2",
+        "label": "A3: L1 (GraphRAG) + L2 (ISTQB), No L3",
+        "recallAt4": 0.9333,
+        "precisionAt4": 0.525,
+        "mrr": 1,
+        "faithfulness": 0.8445,
+        "testPrecision": 0.6891,
+        "specDriftRate": 0.3109,
+        "rcr": 0.9333,
+        "rtmTraceability": 1,
+        "avgTechDiversity": 4.1,
+        "avgTestCases": 6.2,
+        "avgLatencyMs": 1.994
+      },
+      "perQuery": [
+        {
+          "queryId": "Q01",
+          "retrievedIds": [
+            "C03",
+            "C01",
+            "C02",
+            "C05"
+          ],
+          "goldChunks": [
+            "C01",
+            "C02",
+            "C03"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.75,
+          "mrr": 1,
+          "faithfulness": 0.9167,
+          "testPrecision": 0.8333,
+          "specDriftRate": 0.1667,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 5,
+          "testCaseCount": 6,
+          "latencyMs": 1.859
+        },
+        {
+          "queryId": "Q02",
+          "retrievedIds": [
+            "C04",
+            "C05",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C04",
+            "C05"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8571,
+          "testPrecision": 0.7143,
+          "specDriftRate": 0.2857,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 7,
+          "latencyMs": 1.916
+        },
+        {
+          "queryId": "Q03",
+          "retrievedIds": [
+            "C06",
+            "C07",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C06",
+            "C07"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8571,
+          "testPrecision": 0.7143,
+          "specDriftRate": 0.2857,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 7,
+          "latencyMs": 2.553
+        },
+        {
+          "queryId": "Q04",
+          "retrievedIds": [
+            "C09",
+            "C10",
+            "C12",
+            "C05"
+          ],
+          "goldChunks": [
+            "C09",
+            "C10"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 6,
+          "latencyMs": 1.487
+        },
+        {
+          "queryId": "Q05",
+          "retrievedIds": [
+            "C11",
+            "C08",
+            "C13",
+            "C07"
+          ],
+          "goldChunks": [
+            "C11",
+            "C08",
+            "C09"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8,
+          "testPrecision": 0.6,
+          "specDriftRate": 0.4,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 5,
+          "latencyMs": 1.523
+        },
+        {
+          "queryId": "Q06",
+          "retrievedIds": [
+            "C12",
+            "C10",
+            "C13",
+            "C11"
+          ],
+          "goldChunks": [
+            "C12",
+            "C13"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 6,
+          "latencyMs": 2.618
+        },
+        {
+          "queryId": "Q07",
+          "retrievedIds": [
+            "C13",
+            "C12",
+            "C11",
+            "C15"
+          ],
+          "goldChunks": [
+            "C13",
+            "C12",
+            "C14"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8571,
+          "testPrecision": 0.7143,
+          "specDriftRate": 0.2857,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 7,
+          "latencyMs": 1.883
+        },
+        {
+          "queryId": "Q08",
+          "retrievedIds": [
+            "C14",
+            "C15",
+            "C13",
+            "C05"
+          ],
+          "goldChunks": [
+            "C14",
+            "C15"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8,
+          "testPrecision": 0.6,
+          "specDriftRate": 0.4,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 3,
+          "testCaseCount": 5,
+          "latencyMs": 3.152
+        },
+        {
+          "queryId": "Q09",
+          "retrievedIds": [
+            "C17",
+            "C16",
+            "C13",
+            "C11"
+          ],
+          "goldChunks": [
+            "C16",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 5,
+          "testCaseCount": 6,
+          "latencyMs": 1.614
+        },
+        {
+          "queryId": "Q10",
+          "retrievedIds": [
+            "C17",
+            "C07",
+            "C11",
+            "C06"
+          ],
+          "goldChunks": [
+            "C07",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8571,
+          "testPrecision": 0.7143,
+          "specDriftRate": 0.2857,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 7,
+          "latencyMs": 1.33
+        }
+      ]
+    },
+    "A4_Full3L": {
+      "summary": {
+        "configId": "A4_Full3L",
+        "label": "A4: Full 3-Layer PoC (L1+L2+L3 Reviewer)",
+        "recallAt4": 0.9333,
+        "precisionAt4": 0.525,
+        "mrr": 1,
+        "faithfulness": 0.8957,
+        "testPrecision": 0.7914,
+        "specDriftRate": 0.2086,
+        "rcr": 0.9667,
+        "rtmTraceability": 1,
+        "avgTechDiversity": 3.7,
+        "avgTestCases": 5.6,
+        "avgLatencyMs": 1.531
+      },
+      "perQuery": [
+        {
+          "queryId": "Q01",
+          "retrievedIds": [
+            "C03",
+            "C01",
+            "C02",
+            "C05"
+          ],
+          "goldChunks": [
+            "C01",
+            "C02",
+            "C03"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.75,
+          "mrr": 1,
+          "faithfulness": 1,
+          "testPrecision": 1,
+          "specDriftRate": 0,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 5,
+          "latencyMs": 3.661
+        },
+        {
+          "queryId": "Q02",
+          "retrievedIds": [
+            "C04",
+            "C05",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C04",
+            "C05"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 1,
+          "testPrecision": 1,
+          "specDriftRate": 0,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 5,
+          "latencyMs": 1.444
+        },
+        {
+          "queryId": "Q03",
+          "retrievedIds": [
+            "C06",
+            "C07",
+            "C11",
+            "C13"
+          ],
+          "goldChunks": [
+            "C06",
+            "C07"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.9167,
+          "testPrecision": 0.8333,
+          "specDriftRate": 0.1667,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 6,
+          "latencyMs": 1.467
+        },
+        {
+          "queryId": "Q04",
+          "retrievedIds": [
+            "C09",
+            "C10",
+            "C12",
+            "C05"
+          ],
+          "goldChunks": [
+            "C09",
+            "C10"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 6,
+          "latencyMs": 1.583
+        },
+        {
+          "queryId": "Q05",
+          "retrievedIds": [
+            "C11",
+            "C08",
+            "C13",
+            "C07"
+          ],
+          "goldChunks": [
+            "C11",
+            "C08",
+            "C09"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8,
+          "testPrecision": 0.6,
+          "specDriftRate": 0.4,
+          "rcr": 0.6667,
+          "rtmTraceability": 1,
+          "techDiversity": 3,
+          "testCaseCount": 5,
+          "latencyMs": 1.123
+        },
+        {
+          "queryId": "Q06",
+          "retrievedIds": [
+            "C12",
+            "C10",
+            "C13",
+            "C11"
+          ],
+          "goldChunks": [
+            "C12",
+            "C13"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8571,
+          "testPrecision": 0.7143,
+          "specDriftRate": 0.2857,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 7,
+          "latencyMs": 1.073
+        },
+        {
+          "queryId": "Q07",
+          "retrievedIds": [
+            "C13",
+            "C12",
+            "C11",
+            "C15"
+          ],
+          "goldChunks": [
+            "C13",
+            "C12",
+            "C14"
+          ],
+          "recallAt4": 0.6667,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.9167,
+          "testPrecision": 0.8333,
+          "specDriftRate": 0.1667,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 3,
+          "testCaseCount": 6,
+          "latencyMs": 1.328
+        },
+        {
+          "queryId": "Q08",
+          "retrievedIds": [
+            "C14",
+            "C15",
+            "C13",
+            "C05"
+          ],
+          "goldChunks": [
+            "C14",
+            "C15"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8,
+          "testPrecision": 0.6,
+          "specDriftRate": 0.4,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 3,
+          "testCaseCount": 5,
+          "latencyMs": 1.083
+        },
+        {
+          "queryId": "Q09",
+          "retrievedIds": [
+            "C17",
+            "C16",
+            "C13",
+            "C11"
+          ],
+          "goldChunks": [
+            "C16",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 0.8333,
+          "testPrecision": 0.6667,
+          "specDriftRate": 0.3333,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 6,
+          "latencyMs": 1.187
+        },
+        {
+          "queryId": "Q10",
+          "retrievedIds": [
+            "C17",
+            "C07",
+            "C11",
+            "C06"
+          ],
+          "goldChunks": [
+            "C07",
+            "C17"
+          ],
+          "recallAt4": 1,
+          "precisionAt4": 0.5,
+          "mrr": 1,
+          "faithfulness": 1,
+          "testPrecision": 1,
+          "specDriftRate": 0,
+          "rcr": 1,
+          "rtmTraceability": 1,
+          "techDiversity": 4,
+          "testCaseCount": 5,
+          "latencyMs": 1.357
+        }
+      ]
+    }
+  }
+}

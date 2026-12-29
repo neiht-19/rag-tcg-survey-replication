@@ -1,0 +1,774 @@
+{
+  "audit_date": "2026-12-29",
+  "corpus_summary": {
+    "core_total": 25,
+    "core_peer_reviewed": 18,
+    "core_peer_reviewed_pct": 72.0,
+    "core_preprints": 7,
+    "core_preprints_pct": 28.0,
+    "all_37_peer_reviewed": 26,
+    "all_37_peer_reviewed_pct": 70.3,
+    "all_37_preprints": 11,
+    "all_37_preprints_pct": 29.7,
+    "mean_qa": 5.84,
+    "perfect_qa_count": 17,
+    "by_year": {
+      "2024": {
+        "total": 5,
+        "peer_reviewed": 3,
+        "preprint": 2,
+        "pr_pct": 60.0
+      },
+      "2025": {
+        "total": 6,
+        "peer_reviewed": 3,
+        "preprint": 3,
+        "pr_pct": 50.0
+      },
+      "2026": {
+        "total": 14,
+        "peer_reviewed": 12,
+        "preprint": 2,
+        "pr_pct": 85.7
+      }
+    }
+  },
+  "meta_synthesis": {
+    "swim_effect_direction": {
+      "comparative_studies_total": 21,
+      "positive_direction": 19,
+      "mixed_direction": 2,
+      "positive_share_pct": 90.5,
+      "exact_binomial_p": 0.000221,
+      "rag_agentic_comparative_total": 17,
+      "rag_agentic_positive": 16,
+      "rag_agentic_exact_binomial_p": 0.000275
+    },
+    "k1_reported_metrics_summary": {
+      "n_observations": 8,
+      "n_studies": 4,
+      "median": 89.5,
+      "q1": 75.8,
+      "q3": 94.5,
+      "iqr": 18.7,
+      "min": 37.0,
+      "max": 100.0
+    },
+    "by_technique_family": {
+      "K1": {
+        "total": 8,
+        "peer_reviewed": 5,
+        "pr_pct": 62.5,
+        "positive_vs_baseline": 3,
+        "mixed": 1,
+        "descriptive_only": 4,
+        "mean_qa": 5.88
+      },
+      "K2": {
+        "total": 3,
+        "peer_reviewed": 3,
+        "pr_pct": 100.0,
+        "positive_vs_baseline": 3,
+        "mixed": 0,
+        "descriptive_only": 0,
+        "mean_qa": 5.83
+      },
+      "K3": {
+        "total": 9,
+        "peer_reviewed": 8,
+        "pr_pct": 88.9,
+        "positive_vs_baseline": 9,
+        "mixed": 0,
+        "descriptive_only": 0,
+        "mean_qa": 5.83
+      },
+      "K4": {
+        "total": 6,
+        "peer_reviewed": 4,
+        "pr_pct": 66.7,
+        "positive_vs_baseline": 6,
+        "mixed": 0,
+        "descriptive_only": 0,
+        "mean_qa": 5.75
+      },
+      "K5": {
+        "total": 10,
+        "peer_reviewed": 4,
+        "pr_pct": 40.0,
+        "positive_vs_baseline": 8,
+        "mixed": 1,
+        "descriptive_only": 1,
+        "mean_qa": 5.7
+      }
+    },
+    "contingency_tests": {
+      "R_x_K_chi2": 19.071,
+      "R_x_K_cramers_V": 0.368,
+      "R_x_K_mc_p": 0.0782,
+      "K_x_O_chi2": 10.71,
+      "K_x_O_cramers_V": 0.26,
+      "K_x_O_mc_p": 0.5847,
+      "fisher_K3K4_complex_vs_compact": {
+        "table": [
+          [
+            12,
+            7
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "p": 0.07304,
+        "odds_ratio": 8.57
+      },
+      "fisher_K3_complex_vs_compact": {
+        "table": [
+          [
+            9,
+            10
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "p": 0.05708,
+        "odds_ratio": "Inf"
+      },
+      "fisher_O4_K4K5_vs_other": {
+        "table": [
+          [
+            4,
+            9
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "p": 0.09565,
+        "odds_ratio": "Inf"
+      },
+      "fisher_PR_2026_vs_2024_2025": {
+        "table": [
+          [
+            12,
+            2
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "p": 0.17746,
+        "odds_ratio": 5.0
+      }
+    }
+  },
+  "sensitivity_analysis": {
+    "cohorts": {
+      "all_25": {
+        "n": 25,
+        "preprint_pct": 28.0
+      },
+      "peer_reviewed_only": {
+        "n": 18,
+        "preprint_pct": 0.0
+      },
+      "perfect_qa_6_0": {
+        "n": 17,
+        "preprint_pct": 11.8
+      }
+    },
+    "spearman_all_vs_pr": {
+      "R_x_K_rho": 0.889,
+      "K_x_O_rho": 0.7987
+    },
+    "spearman_all_vs_qa6": {
+      "R_x_K_rho": 0.8878,
+      "K_x_O_rho": 0.8126
+    },
+    "white_space_invariance": [
+      {
+        "white_space": "R2xK3 (Use Case x Vector RAG)",
+        "all_25": 0,
+        "peer_reviewed_18": 0,
+        "perfect_qa_18": 0,
+        "invariant": true
+      },
+      {
+        "white_space": "R2xK5 (Use Case x Agentic)",
+        "all_25": 0,
+        "peer_reviewed_18": 0,
+        "perfect_qa_18": 0,
+        "invariant": true
+      },
+      {
+        "white_space": "R3xK2 (User Story x Fine-Tuning)",
+        "all_25": 0,
+        "peer_reviewed_18": 0,
+        "perfect_qa_18": 0,
+        "invariant": true
+      },
+      {
+        "white_space": "R3xK3 (User Story x Vector RAG)",
+        "all_25": 0,
+        "peer_reviewed_18": 0,
+        "perfect_qa_18": 0,
+        "invariant": true
+      },
+      {
+        "white_space": "R3xK4 (User Story x GraphRAG)",
+        "all_25": 0,
+        "peer_reviewed_18": 0,
+        "perfect_qa_18": 0,
+        "invariant": true
+      },
+      {
+        "white_space": "K3xO4 (Vector RAG x Formal Oracle)",
+        "all_25": 0,
+        "peer_reviewed_18": 0,
+        "perfect_qa_18": 0,
+        "invariant": true
+      }
+    ],
+    "rk_all": [
+      [
+        4,
+        1,
+        6,
+        3,
+        3
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        7,
+        4,
+        5
+      ]
+    ],
+    "rk_pr": [
+      [
+        2,
+        1,
+        5,
+        3,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        7,
+        2,
+        3
+      ]
+    ],
+    "rk_qa6": [
+      [
+        3,
+        1,
+        4,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        5,
+        2,
+        3
+      ]
+    ],
+    "ko_all": [
+      [
+        5,
+        4,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        5,
+        1,
+        5,
+        0
+      ],
+      [
+        5,
+        1,
+        3,
+        2
+      ],
+      [
+        6,
+        2,
+        5,
+        3
+      ]
+    ],
+    "ko_pr": [
+      [
+        2,
+        3,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        5,
+        1,
+        4,
+        0
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        2
+      ]
+    ],
+    "ko_qa6": [
+      [
+        3,
+        3,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        3,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        2
+      ]
+    ]
+  },
+  "automated_rubric_cross_audit": {
+    "disclaimer": "Deterministic rule-based algorithmic cross-audit (kappa_auto) verifying metadata/rubric consistency; explicitly NOT a substitute for independent dual-human inter-rater voting.",
+    "screening_37": {
+      "n": 37,
+      "a": 23,
+      "b": 2,
+      "c": 0,
+      "d": 12,
+      "Po": 0.9459,
+      "Pe": 0.5427,
+      "kappa": 0.8818
+    },
+    "axis_R_micro": {
+      "n": 100,
+      "a": 31,
+      "b": 2,
+      "c": 3,
+      "d": 64,
+      "Po": 0.95,
+      "Pe": 0.5544,
+      "kappa": 0.8878
+    },
+    "axis_K_micro": {
+      "n": 125,
+      "a": 36,
+      "b": 0,
+      "c": 1,
+      "d": 88,
+      "Po": 0.992,
+      "Pe": 0.5865,
+      "kappa": 0.9807
+    },
+    "axis_O_micro": {
+      "n": 100,
+      "a": 34,
+      "b": 1,
+      "c": 1,
+      "d": 64,
+      "Po": 0.98,
+      "Pe": 0.545,
+      "kappa": 0.956
+    },
+    "overall_RKO_micro": {
+      "n": 325,
+      "a": 101,
+      "b": 3,
+      "c": 5,
+      "d": 216,
+      "Po": 0.9754,
+      "Pe": 0.5626,
+      "kappa": 0.9437
+    },
+    "screening_rows": [
+      {
+        "id": "P01",
+        "study": "RAGTAG (Arora et al., 2024)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P02",
+        "study": "RAG-TestGen (Shin et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P03",
+        "study": "HIL-GPT (Feng et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P04",
+        "study": "Aegis-Max (Shi et al., 2024)",
+        "curator": "Include",
+        "auto": "Exclude",
+        "match": false,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      },
+      {
+        "id": "P05",
+        "study": "RL-Agentic (Hariharan, 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P06",
+        "study": "Cluster-Sum (Ayman et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P07",
+        "study": "SRS-Chain (Bhatia et al., 2024)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P08",
+        "study": "GHL-Prompt (Masuda et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P09",
+        "study": "UseCase-FT (Hasan et al., 2025)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P10",
+        "study": "LLMCFG-TGen (Yang et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P11",
+        "study": "AutoUAT (Ferreira et al., 2025)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P12",
+        "study": "Timeless (Siddeeq et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P13",
+        "study": "Req2Test (Qi et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P14",
+        "study": "RAFT (Xue et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P15",
+        "study": "BDD-LLM (Karpurapu et al., 2024)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P16",
+        "study": "APITestGenie (Pereira et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P17",
+        "study": "Req2Road (Zyberaj et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P18",
+        "study": "AutoQA-Agent (Vali, 2025)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P19",
+        "study": "Bita (Johnson et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P20",
+        "study": "Text2Test (Alagarsamy et al., 2025)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P21",
+        "study": "LegalAgent (Gogani-Khiabani et al., 2026)",
+        "curator": "Include",
+        "auto": "Exclude",
+        "match": false,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      },
+      {
+        "id": "P22",
+        "study": "FMU-MT (Kulshreshtha et al., 2026)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P23",
+        "study": "NeTestLLM (Wei et al., 2025)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P24",
+        "study": "QE-Rubric (Farchi et al., 2025)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "P25",
+        "study": "Story2Scenario (Sami et al., 2024)",
+        "curator": "Include",
+        "auto": "Include",
+        "match": true,
+        "rule": "Passes IC1-IC4 (Rule-based metadata match)"
+      },
+      {
+        "id": "F01",
+        "study": "Lewis et al. (2020) — RAG",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      },
+      {
+        "id": "F02",
+        "study": "Wei et al. (2022) — CoT",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      },
+      {
+        "id": "F03",
+        "study": "Gao et al. (2024) — RAG Survey",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Triggers EC4 (Secondary Survey/SLR)"
+      },
+      {
+        "id": "F04",
+        "study": "Es et al. (2024) — RAGAS",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      },
+      {
+        "id": "F05",
+        "study": "Edge et al. (2024) — GraphRAG",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      },
+      {
+        "id": "F06",
+        "study": "Wang et al. (2024) — LLM Testing Survey",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Triggers EC4 (Secondary Survey/SLR)"
+      },
+      {
+        "id": "F07",
+        "study": "Hou et al. (2024) — LLMs for SE SLR",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Triggers EC4 (Secondary Survey/SLR)"
+      },
+      {
+        "id": "F08",
+        "study": "Wang et al. (2025) — REDAST",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Triggers EC4 (Secondary Survey/SLR)"
+      },
+      {
+        "id": "F09",
+        "study": "Folorunsho & Reza (2026) — AI-Driven TCG",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Triggers EC4 (Secondary Survey/SLR)"
+      },
+      {
+        "id": "F10",
+        "study": "Ouedraogo et al. (2024) — Unit Test Prompting",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Triggers EC2 (Code-based Unit TCG)"
+      },
+      {
+        "id": "F11",
+        "study": "Ferrari et al. (2017) — PURE Dataset",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Fails IC1 (Year outside 2020-2026)"
+      },
+      {
+        "id": "F12",
+        "study": "Kirinuki & Tanno (2024) — ChatGPT Synergy",
+        "curator": "Exclude",
+        "auto": "Exclude",
+        "match": true,
+        "rule": "Fails IC2 (Missing LLM/RAG or Requirement-TCG signals)"
+      }
+    ]
+  }
+}

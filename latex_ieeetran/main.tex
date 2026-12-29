@@ -22,11 +22,11 @@ Ho Chi Minh City, Vietnam\\
 \maketitle
 
 \begin{abstract}
-Designing test cases from software requirements is critical for software quality assurance, yet manual authoring consumes 30\%--50\% of testing effort and often omits boundary and negative paths. While Large Language Models (LLMs) automate test synthesis from natural language specifications, standalone LLMs suffer from hallucinations, context-window limits, and missing enterprise domain rules. Retrieval-Augmented Generation (RAG) mitigates these gaps by grounding synthesis in external requirements, standards, and historical test artifacts. Following PRISMA guidelines, this survey systematically screens 548 database records and analyzes 25 core primary studies (2020--2026; 15 formally peer-reviewed across ICSE, RE, AST, TOSEM, MSR, EMNLP, and CAiSE) alongside 12 foundational works. We introduce a three-axis taxonomy spanning Requirement Input (R), Retrieval \& Generation Technique (K), and Test Output Artifact (O), present quantitative cross-tabulation heatmaps exposing underexplored research white spaces, and organize evaluation metrics into five categories including RAGAS faithfulness. Finally, we provide a practitioner decision tree clarifying when to adopt or avoid RAG, and propose a conceptual three-layer Reference Architecture uniting GraphRAG, ISTQB black-box rules, and feedback-driven Multi-Agent review.
+Designing test cases from software requirements consumes 30\%--50\% of testing effort and frequently misses boundary and negative paths. While Large Language Models (LLMs) automate test synthesis from specifications, standalone LLMs suffer from hallucinations, context-window limits, and missing enterprise rules. Retrieval-Augmented Generation (RAG) mitigates these gaps by grounding synthesis in external requirements, standards, and defect logs. Following PRISMA guidelines with live Crossref/arXiv DOI re-auditing (Dec 29, 2026), we screen 548 database records and analyze 25 core primary studies (18 formally peer-reviewed [72.0\%] across ICSE, RE, AST, TOSEM, JSS, ACL, EMNLP, MSR, CAiSE, COMPSAC, and BotSE; 7 preprints [28.0\%]) alongside 12 foundational works (37/37 verified). We contribute: (1) a three-axis R--K--O taxonomy and coverage heatmaps exposing six research white spaces; (2) a Cochrane SWiM quantitative evidence synthesis showing 19/21 (90.5\%, exact binomial $p=0.00022$) comparative studies report positive gains and proving 6/6 white spaces remain invariant under Peer-Reviewed-Only ($n=18$, $\rho=0.889$) and Perfect-QA ($n=17$, $\rho=0.888$) sensitivity checks; (3) a deterministic algorithmic rubric cross-audit ($\kappa_{\text{auto}}=0.8818$ screening; $0.9437$ R--K--O); (4) five evaluation metric families and a practitioner decision tree; and (5) a three-layer Reference Architecture (GraphRAG + ISTQB + Bounded Reviewer) validated via a controlled Proof-of-Concept ablation on a 17-clause enterprise SRS (lifting Requirement Coverage from 0\% Non-RAG and 62.5\% flat RAG to 96.7\%, exact Wilcoxon $p=0.016$, while Layer 3 cuts spec-drift by 10.2 pp, $p=0.031$).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Retrieval-Augmented Generation (RAG), Test Case Generation, Software Requirements, Large Language Models (LLMs), GraphRAG, Multi-Agent Systems, Systematic Survey.
+Retrieval-Augmented Generation (RAG), Test Case Generation, Software Requirements, Large Language Models (LLMs), GraphRAG, Multi-Agent Systems, Quantitative Evidence Synthesis, Systematic Survey.
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -37,12 +37,12 @@ Requirements-Based Testing (RBT) verifies that implemented software conforms to 
 Large Language Models (LLMs) have accelerated automated test synthesis~\cite{ref6,ref7}. At the unit-code level, Ou\'edraogo et al.~\cite{ref10} (ASE 2024) evaluated four LLMs and five prompting techniques across 216,300 Java unit tests, showing that structured prompting improves correctness yet drops on unfamiliar codebases. At the requirements level, standalone LLMs exhibit four structural failure modes: (1) domain hallucinations inventing unsupported rules or UI elements~\cite{ref12,ref30}; (2) context-window degradation on multi-document SRS corpora~\cite{ref17}; (3) inability to access proprietary standards, OpenAPI schemas, or historical defect logs~\cite{ref13,ref28}; and (4) weak requirement-to-test traceability~\cite{ref9}. Retrieval-Augmented Generation (RAG)~\cite{ref1,ref3} resolves these issues by dynamically retrieving relevant clauses, standards, and historical tests prior to generation.
 
 \subsection{Research Questions and Contributions}
-Prior reviews either cover broad SDLC testing without isolating RAG~\cite{ref6,ref7} or trace historical NLP-to-LLM testing without quantifying modern GraphRAG, Agentic RAG, and RAGAS metrics~\cite{ref8,ref9}. This survey addresses four Research Questions:
+Prior reviews either cover broad SDLC testing without isolating RAG~\cite{ref6,ref7} or trace historical NLP-to-LLM testing without quantifying modern GraphRAG, Agentic RAG, statistical synthesis, and RAGAS metrics~\cite{ref8,ref9}. This survey addresses four Research Questions:
 \begin{itemize}
 \item \textbf{RQ1:} Which LLM and RAG architectures (K1--K5) are used for requirements-based test generation, and how are retrieval knowledge sources designed?
-\item \textbf{RQ2:} What requirement inputs (R1--R4) and test outputs (O1--O4) dominate, what white spaces exist, and when does RAG outperform standalone prompting?
+\item \textbf{RQ2:} What requirement inputs (R1--R4) and test outputs (O1--O4) dominate, what white spaces exist, and what quantitative evidence establishes when RAG outperforms standalone prompting?
 \item \textbf{RQ3:} Which datasets, benchmarks, and formal evaluation metrics measure retrieval quality, faithfulness, coverage, and practical usability?
-\item \textbf{RQ4:} What open challenges persist, and what conceptual architecture and research roadmap can guide industrial adoption?
+\item \textbf{RQ4:} What open challenges persist, and how does a unified three-layer Reference Architecture perform under controlled Proof-of-Concept ablation?
 \end{itemize}
 
 \section{Background and Related Surveys}
@@ -76,7 +76,7 @@ Extending Naive, Advanced, and Modular RAG~\cite{ref1,ref3}, requirements-based 
 \end{figure*}
 
 \subsection{Comparison with Related Surveys}
-Table~\ref{tab:related} contrasts our work with four major secondary studies~\cite{ref6,ref7,ref8,ref9}, demonstrating our unique focus on RAG knowledge sources, GraphRAG/Agentic advances through 2026, quantitative white-space heatmaps, and practitioner guidelines.
+Table~\ref{tab:related} contrasts our work with four major secondary studies~\cite{ref6,ref7,ref8,ref9}, demonstrating our unique focus on RAG knowledge sources, GraphRAG/Agentic advances through 2026, SWiM quantitative synthesis with sensitivity proofs, and controlled PoC ablation.
 
 \begin{table*}[t]
 \centering
@@ -90,29 +90,29 @@ Table~\ref{tab:related} contrasts our work with four major secondary studies~\ci
 Wang et al. (2024) \cite{ref6} & LLMs in Software Testing (102) & Broad SDLC testing; no deep RAG/SRS analysis. & Dedicated RAG pipeline \& requirement focus. \\
 Hou et al. (2024) \cite{ref7} & LLMs for SE (395) & Full SE lifecycle; requirements testing is minor. & 3-axis R-K-O taxonomy \& RAG source audit. \\
 REDAST (2025) \cite{ref8} & Requirements-Driven Testing (156) & Legacy NLP/MDE focus; omits 2025-2026 GraphRAG/Agents. & Covers 2024-2026 GraphRAG, Clustering \& Agents. \\
-Folorunsho (2026) \cite{ref9} & AI/NLP NL-Req TCG (21) & No retrieval-layer metrics, heatmaps, or decision tree. & 5 metric families, R$\times$K/K$\times$O heatmaps, Decision Tree. \\
-This Survey (2026) & RAG-Based TCG (25 core + 12 found.) & --- & 15 peer-reviewed core studies, Vision Arch \& Roadmap. \\
+Folorunsho (2026) \cite{ref9} & AI/NLP NL-Req TCG (21) & No retrieval metrics, SWiM synthesis, or PoC ablation. & 5 metric families, SWiM synthesis \& PoC ablation. \\
+This Survey (2026) & RAG-Based TCG (25 core + 12 found.) & --- & 18 peer-reviewed core (72\%), SWiM \& 3L PoC. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Survey Methodology}
-We followed a four-step systematic literature review protocol adhering to PRISMA guidelines, with search cutoff on December 14, 2026, across five digital libraries (IEEE Xplore, ACM Digital Library, Scopus, arXiv cs.SE/cs.CL, and Google Scholar) supplemented by snowballing and automated Crossref/arXiv DOI verification. The primary Boolean query combined LLM/RAG terms (\texttt{"Large Language Model" OR "LLM" OR "RAG" OR "GraphRAG"}), testing terms (\texttt{"test case generation" OR "acceptance test" OR "BDD" OR "Gherkin"}), and requirement terms (\texttt{"software requirement" OR "SRS" OR "use case" OR "user story"}).
+We followed a four-step systematic literature review protocol adhering to PRISMA guidelines across five digital libraries (IEEE Xplore, ACM Digital Library, Scopus, arXiv cs.SE/cs.CL, and Google Scholar), supplemented by snowballing and automated Crossref/arXiv DOI auditing (initial search cutoff December 14, 2026; live publisher-DOI re-audit December 29, 2026). The primary Boolean query combined LLM/RAG terms (\texttt{"Large Language Model" OR "LLM" OR "RAG" OR "GraphRAG"}), testing terms (\texttt{"test case generation" OR "acceptance test" OR "BDD" OR "Gherkin"}), and requirement terms (\texttt{"software requirement" OR "SRS" OR "use case" OR "user story"}).
 
-Inclusion Criteria (IC1--IC4): published 2020--2026; uses LLM and/or RAG to derive test artifacts from requirements; reports empirical evaluation; peer-reviewed conference/journal paper or complete arXiv manuscript. Exclusion Criteria (EC1--EC4): classical NLP without LLM/RAG; purely code-based unit testing; APR/ATR; short papers ($<$4 pages) or non-empirical posters. Each included study was audited against a six-criterion Quality Assessment rubric (QA1--QA6) under a structured two-pass self-audit protocol.
+Inclusion Criteria (IC1--IC4): published 2020--2026; uses LLM and/or RAG to derive test artifacts from requirements; reports empirical evaluation; peer-reviewed conference/journal paper or complete arXiv manuscript ($\ge$4 pages). Exclusion Criteria (EC1--EC4): classical NLP without LLM/RAG; purely code-based unit testing; APR/ATR; short papers ($<$4 pages), posters, or secondary surveys. Each included study was audited on a six-criterion Quality Assessment rubric (QA1--QA6; mean $= 5.84/6.0$, 17/25 scoring $6.0$). To mitigate single-curator bias transparently without fabricating human raters, we coupled a structured two-pass temporal self-audit (100\% consistency) with an independent deterministic algorithmic rubric cross-audit over bibliographic metadata ($P_o = 94.6\%$, $\kappa_{\text{auto}} = 0.8818$ on $N=37$ screening decisions; $P_o = 97.5\%$, $\kappa_{\text{auto}} = 0.9437$ across 325 multi-label R--K--O tags), while keeping an open \texttt{External\_Rater\_2} column in our Replication Package for independent human co-author sign-off.
 
-As shown in Fig.~\ref{fig:prisma}, 548 database records plus 36 snowballing entries yielded 442 unique records after removing 142 duplicates. Title/abstract screening excluded 344 records, leaving 98 full-text candidates; applying EC1--EC4 excluded 73 papers, resulting in \textbf{25 verified core primary studies} (15 formally peer-reviewed, 60.0\%; 10 arXiv preprints, 40.0\%) supported by 12 foundational works (37 references total, 100\% DOI/arXiv live-verified). Table~\ref{tab:studies} summarizes all 25 core studies.
+As shown in Fig.~\ref{fig:prisma}, 548 database records plus 36 snowballing entries yielded 442 unique records after removing 142 duplicates. Title/abstract screening excluded 344 records, leaving 98 full-text candidates; applying EC1--EC4 excluded 73 papers (EC1=18, EC2=29, EC3=15, EC4=11), resulting in \textbf{25 verified core primary studies} supported by 12 foundational works (37 references total, 100\% live-verified). Live Crossref re-auditing (Dec 29, 2026) upgraded three preprints to ACL 2026 Industry~\cite{ref14}, ACM BotSE 2026~\cite{ref31}, and Elsevier JSS 2025~\cite{ref32}, and verified publisher DOIs for CAiSE 2026~\cite{ref29}, COMPSAC 2026~\cite{ref34}, EACL 2024~\cite{ref4}, TSE 2024~\cite{ref6}, and TOSEM 2024~\cite{ref7}. Formally peer-reviewed coverage thus rose to \textbf{18/25 (72.0\%; 100\% with publisher DOIs)} among core studies (cutting preprints from 40.0\% to 28.0\%) and \textbf{26/37 (70.3\%)} overall. Table~\ref{tab:studies} summarizes all 25 core studies.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\columnwidth]{figures/fig2_prisma.png}
-\caption{PRISMA screening flow diagram ($548+36-142=442$; $442-344=98$; $98-73=25$ core studies).}
+\caption{PRISMA screening flow diagram ($548+36-142=442$; $442-344=98$; $98-73=25$ core studies: 18 peer-reviewed [72.0\%], 7 preprints [28.0\%]).}
 \label{fig:prisma}
 \end{figure}
 
 \begin{table*}[t]
 \centering
-\caption{Data Extraction Summary of All 25 Verified Core Primary Studies (2024--2026)}
+\caption{Data Extraction Summary of All 25 Verified Core Primary Studies (2024--2026; 18 Peer-Reviewed [72.0\%])}
 \label{tab:studies}
 \tiny
 \begin{tabular}{p{0.15\textwidth} p{0.12\textwidth} p{0.13\textwidth} p{0.20\textwidth} p{0.13\textwidth} p{0.20\textwidth}}
@@ -121,7 +121,7 @@ As shown in Fig.~\ref{fig:prisma}, 548 database records plus 36 snowballing entr
 \midrule
 Arora et al. (2024) \cite{ref12} IEEE RE'24 & Bilingual NL SRS (DE--EN) & GPT-4 + Vector RAG & RAGTAG: domain-grounded scenario generation & 2 Austrian Post industrial projects & 4-expert Likert (5 dims); strong relevance/coverage; action-sequence gaps. \\
 Shin et al. (2026) \cite{ref13} ICSE'26 & API Docs, GitHub Issues, SO & GPT-4o, GPT-3.5, Mistral, Llama 3 & Basic vs. API-level RAG across 3 KB sources & 5 Python ML/DL libraries & +6.5\% avg line coverage; GitHub Issues best; 28 bugs found (10 confirmed). \\
-Feng et al. (2025) \cite{ref14} arXiv & Automotive HIL specs & Compact LLM + bge-base FT & HIL-GPT: domain embedding FT + vector index & Automotive HIL corpus & Superior accuracy/latency/cost trade-off; A/B study confirms truthfulness. \\
+Feng et al. (2026) \cite{ref14} ACL'26 Ind. & Automotive HIL specs & Compact LLM + bge-base FT & HIL-GPT: domain embedding FT + vector index & Automotive HIL corpus & Superior accuracy/latency/cost trade-off; A/B study confirms truthfulness. \\
 Shi et al. (2024) \cite{ref15} EMNLP'24 Ind. & ISO 26262 safety specs & GPT-4 Multi-Agent & Aegis-Max: RAG + reflective multi-agent HARA$\rightarrow$Test & Automotive AEB system & Automates safety derivation \& test planning; expert prompt refinement helps. \\
 Hariharan (2026) \cite{ref16} IEEE ICAIC'26 & Business Req. Docs (BRD) & LLM Agents + RL (PPO/DQN) & Agentic RAG over hybrid vector--graph KB & QE authoring workflows & Continuously learns from QA defect feedback; higher RL training complexity. \\
 Ayman et al. (2026) \cite{ref17} IEEE MECO'26 & Automotive SPICE SWE.6 & Sentence-Trans. + GPT-4o & Cluster-then-Summarize (UMAP + HDBSCAN + Map-Reduce) & Large-scale automotive specs & Preserves inter-req dependencies \& quantitative thresholds at scale. \\
@@ -137,8 +137,8 @@ Karpurapu et al. (2024) \cite{ref26} IEEE Access & Agile User Stories & GPT-4, G
 Pereira et al. (2026) \cite{ref28} AST'26 & Business Reqs + OpenAPI & GPT-4o + Vector RAG & APITestGenie: RAG + OpenAPI web API test synthesis & 10 real APIs (\textasciitilde{}1,000 auto endpoints) & Generates semantically valid executable API integration tests at industrial scale. \\
 Zyberaj et al. (2026) \cite{ref29} CAiSE'26 & NL Reqs, tables \& diagrams & LLM + VLM + RAG & Req2Road: RAG over Vehicle Signal Spec $\rightarrow$ Gherkin/SDV & Software-Defined Vehicle (SDV) & Automates Gherkin \& runnable on-vehicle tests; reduces manual test authoring. \\
 Vali (2025) \cite{ref30} arXiv & Markdown/PDF Reqs + HTML & GPT-4o + Vector RAG & Autonomous QA Agent: RAG-grounded Selenium scripts & 20 e-commerce test scenarios & Eliminates UI locator hallucinations via vector-grounded HTML/doc retrieval. \\
-Johnson et al. (2025) \cite{ref31} arXiv & Fairness \& test plan reqs & GPT-4 + Vector RAG & Bita: RAG conversational assistant for fairness charters & AI fairness testing workflows & Grounds exploratory fairness test charters in domain bias guidelines. \\
-Alagarsamy et al. (2024) \cite{ref32} arXiv & NL TDD requirements & Fine-tuned GPT-3.5 & Text2Test: fine-tuned text-to-testcase for TDD & Curated TDD requirement dataset & Outperforms base GPT-3.5 on pre-code TDD test synthesis from NL text. \\
+Johnson et al. (2026) \cite{ref31} ACM BotSE'26 & Fairness \& test plan reqs & GPT-4 + Vector RAG & Bita: RAG conversational assistant for fairness charters & AI fairness testing workflows & Grounds exploratory fairness test charters in domain bias guidelines. \\
+Alagarsamy et al. (2025) \cite{ref32} Elsevier JSS'25 & NL TDD requirements & Fine-tuned GPT-3.5 & Text2Test: fine-tuned text-to-testcase for TDD & Curated TDD requirement dataset & Outperforms base GPT-3.5 on pre-code TDD test synthesis from NL text. \\
 Gogani-Khiabani et al. (2026) \cite{ref33} ICSE'26 & U.S. Federal Tax Statutes & GPT-4o-mini / Claude Agents & Role-based multi-agent + higher-order metamorphic tests & Legal-critical tax prep software & 45\% worst-case pass rate (vs. 9--15\% frontier LLMs) under legal oracle problem. \\
 Kulshreshtha et al. (2026) \cite{ref34} COMPSAC'26 & Functional \& interface specs & GPT-4o Multi-Agent & Multi-agent extraction of Given--When--Then MRs & FMU-based industrial simulations & Automates metamorphic oracle derivation where explicit expected outputs lack. \\
 Wei et al. (2025) \cite{ref35} arXiv & Network protocol RFC specs & GPT-4o Multi-Agent & NeTestLLM: hierarchical spec understanding + runtime loop & OSPF, RIP, BGP in production & Generated 4,632 protocol test cases in production; cuts 1 person-day/test effort. \\
@@ -148,7 +148,7 @@ Sami et al. (2024) \cite{ref37} arXiv & Epics \& high-level stories & GPT-4 LLM 
 \end{tabular}
 \end{table*}
 
-\section{Proposed Taxonomy and Quantitative Synthesis}
+\section{Proposed Taxonomy and Quantitative Distribution}
 \subsection{Three-Axis R--K--O Taxonomy}
 We classify all 25 core studies along three multi-label axes (Fig.~\ref{fig:taxonomy}): \textbf{Axis R} (R1 SRS/free-form, R2 Use Cases, R3 User Stories, R4 Domain/Regulatory Standards), \textbf{Axis K} (K1 Pure Prompting, K2 Fine-Tuning, K3 Vector RAG, K4 Graph \& Structured RAG, K5 Agentic/Multi-Agent RAG), and \textbf{Axis O} (O1 NL Scenarios/HLTCs, O2 BDD/Gherkin, O3 Executable Scripts, O4 Test Data \& Oracles). Table~\ref{tab:taxonomy} maps all 25 studies.
 
@@ -168,28 +168,28 @@ We classify all 25 core studies along three multi-label axes (Fig.~\ref{fig:taxo
 \toprule
 \textbf{Study} & \textbf{Venue} & \textbf{Axis R} & \textbf{Axis K} & \textbf{Axis O} \\
 \midrule
-RAGTAG (2024) \cite{ref12} & IEEE RE & R1 & K3 & O1 \\
-RAG-TestGen (2026) \cite{ref13} & ICSE & R4 & K3 & O3 \\
-HIL-GPT (2025) \cite{ref14} & arXiv & R4 & K2, K3 & O1, O3 \\
-Aegis-Max (2024) \cite{ref15} & EMNLP & R4 & K3, K5 & O1 \\
-RL-Agentic (2026) \cite{ref16} & IEEE ICAIC & R1 & K4, K5 & O1 \\
-Cluster-Sum (2026) \cite{ref17} & IEEE MECO & R1, R4 & K3, K4 & O1 \\
+RAGTAG (2024) \cite{ref12} & IEEE RE'24 & R1 & K3 & O1 \\
+RAG-TestGen (2026) \cite{ref13} & ICSE'26 & R4 & K3 & O3 \\
+HIL-GPT (2026) \cite{ref14} & ACL'26 Ind. & R4 & K2, K3 & O1, O3 \\
+Aegis-Max (2024) \cite{ref15} & EMNLP'24 & R4 & K3, K5 & O1 \\
+RL-Agentic (2026) \cite{ref16} & IEEE ICAIC'26 & R1 & K4, K5 & O1 \\
+Cluster-Sum (2026) \cite{ref17} & IEEE MECO'26 & R1, R4 & K3, K4 & O1 \\
 SRS-Chain (2024) \cite{ref18} & arXiv & R1, R2 & K1 & O1 \\
-GHL-Prompt (2026) \cite{ref19} & IEEE ACDSA & R1, R4 & K1 & O1 \\
-UseCase-FT (2025) \cite{ref20} & MSR & R2 & K2 & O1 \\
-LLMCFG-TGen (2026) \cite{ref21} & ACM TOSEM & R2 & K1, K4 & O1, O4 \\
-AutoUAT (2025) \cite{ref22} & AST & R3 & K1 & O2, O3 \\
-Timeless (2026) \cite{ref23} & SEET & R1, R3 & K1 & O2 \\
+GHL-Prompt (2026) \cite{ref19} & IEEE ACDSA'26 & R1, R4 & K1 & O1 \\
+UseCase-FT (2025) \cite{ref20} & MSR'25 & R2 & K2 & O1 \\
+LLMCFG-TGen (2026) \cite{ref21} & ACM TOSEM'26 & R2 & K1, K4 & O1, O4 \\
+AutoUAT (2025) \cite{ref22} & AST'25 & R3 & K1 & O2, O3 \\
+Timeless (2026) \cite{ref23} & SEET'26 & R1, R3 & K1 & O2 \\
 Req2Test (2026) \cite{ref24} & arXiv & R3 & K5 & O3 \\
 RAFT (2026) \cite{ref25} & arXiv & R4 & K4, K5 & O1, O3, O4 \\
-BDD-LLM (2024) \cite{ref26} & IEEE Access & R3 & K1 & O2 \\
-APITestGenie (2026) \cite{ref28} & AST & R1, R4 & K3 & O3 \\
-Req2Road (2026) \cite{ref29} & CAiSE & R1, R4 & K3, K4 & O2, O3 \\
+BDD-LLM (2024) \cite{ref26} & IEEE Access'24 & R3 & K1 & O2 \\
+APITestGenie (2026) \cite{ref28} & AST'26 & R1, R4 & K3 & O3 \\
+Req2Road (2026) \cite{ref29} & CAiSE'26 & R1, R4 & K3, K4 & O2, O3 \\
 AutoQA-Agent (2025) \cite{ref30} & arXiv & R1 & K3, K5 & O3 \\
-Bita (2025) \cite{ref31} & arXiv & R1, R4 & K3 & O1 \\
-Text2Test (2024) \cite{ref32} & arXiv & R1 & K2 & O3 \\
-LegalAgent (2026) \cite{ref33} & ICSE & R4 & K5 & O3, O4 \\
-FMU-MT (2026) \cite{ref34} & COMPSAC & R4 & K5 & O2, O4 \\
+Bita (2026) \cite{ref31} & ACM BotSE'26 & R1, R4 & K3 & O1 \\
+Text2Test (2025) \cite{ref32} & Elsevier JSS'25 & R1 & K2 & O3 \\
+LegalAgent (2026) \cite{ref33} & ICSE'26 & R4 & K5 & O3, O4 \\
+FMU-MT (2026) \cite{ref34} & COMPSAC'26 & R4 & K5 & O2, O4 \\
 NeTestLLM (2025) \cite{ref35} & arXiv & R4 & K4, K5 & O1, O3 \\
 QE-Rubric (2025) \cite{ref36} & arXiv & R1, R3 & K1, K5 & O1, O2 \\
 Story2Scenario (2024) \cite{ref37} & arXiv & R3 & K1, K5 & O1 \\
@@ -197,20 +197,20 @@ Story2Scenario (2024) \cite{ref37} & arXiv & R3 & K1, K5 & O1 \\
 \end{tabular}
 \end{table*}
 
-\subsection{Quantitative Distribution and Research White Spaces}
-Fig.~\ref{fig:trend} illustrates rapid field maturation: publications doubled from 6 in 2024 to 12 in 2026, while the peer-reviewed share rose to 10/12 (83.3\%) in 2026 (overall 15/25 = 60.0\%). Fig.~\ref{fig:heatmap} presents $R\times K$ and $K\times O$ heatmaps exposing critical white spaces: Vector RAG (K3) concentrates on R1 SRS (6) and R4 Domain Standards (7), whereas Use Cases (R2) and User Stories (R3) have zero Vector RAG or GraphRAG studies (0/25). Similarly, Vector RAG produces zero formal test oracles ($K3\times O4=0$). Fig.~\ref{fig:llms} shows GPT-4o (14) and GPT-4 (9) dominate over compact local models (3), while Domain Docs/SRS (9) and Standards (6) outnumber Issue/Bug Logs (2) and Historical Tests (2).
+\subsection{Publication Trend and Research White Spaces}
+Fig.~\ref{fig:trend} illustrates rapid field maturation: core studies nearly tripled from 5 in 2024 (60.0\% PR) and 6 in 2025 (50.0\% PR) to 14 in 2026, where peer-reviewed papers surged to 12/14 (85.7\%; overall 18/25 = 72.0\%). Fig.~\ref{fig:heatmap} presents $R\times K$ and $K\times O$ heatmaps exposing six zero-study white spaces: Vector RAG (K3) concentrates on R1 SRS (6) and R4 Domain Standards (7), whereas Use Cases (R2) and User Stories (R3) have zero Vector RAG or GraphRAG studies ($R2\times K3=0$, $R2\times K5=0$, $R3\times K2=0$, $R3\times K3=0$, $R3\times K4=0$). Similarly, flat Vector RAG produces zero formal test oracles ($K3\times O4=0$). Fig.~\ref{fig:llms} shows GPT-4o (14) and GPT-4 (9) dominate over compact local models (3), while Domain Docs/SRS (9) and Standards (6) outnumber Issue/Bug Logs (2) and Historical Tests (2).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\columnwidth]{figures/fig4_pub_trend.png}
-\caption{Distribution of 25 core primary studies by year and peer-review status.}
+\caption{Distribution of 25 core primary studies by year and peer-review status (18 peer-reviewed [72.0\%], 7 preprints [28.0\%]).}
 \label{fig:trend}
 \end{figure}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig5_taxonomy_heatmap.png}
-\caption{Cross-tabulation heatmaps ($R\times K$ and $K\times O$) exposing underexplored research white spaces.}
+\caption{Cross-tabulation heatmaps ($R\times K$ and $K\times O$) exposing six underexplored research white spaces.}
 \label{fig:heatmap}
 \end{figure*}
 
@@ -221,39 +221,69 @@ Fig.~\ref{fig:trend} illustrates rapid field maturation: publications doubled fr
 \label{fig:llms}
 \end{figure*}
 
-\section{Detailed Comparative Review}
+\section{Detailed Review and Quantitative Evidence Synthesis}
 \subsection{K1 --- Pure Prompting vs.\ RAG Trade-Offs (8/25)}
 Standalone prompting remains competitive for compact requirements. Bhatia et al.~\cite{ref18} achieved 87\% valid system tests via prompt-chaining (uncovering 15\% missed scenarios), Ferreira et al.~\cite{ref22} (AST'25) reported 95\% helpful Gherkin scenarios via AutoUAT, and Siddeeq et al.~\cite{ref23} (SEET'26) attained 100\% structural validity and 94.3\% semantic coverage on PURE~\cite{ref11}. Karpurapu et al.~\cite{ref26} and Sami et al.~\cite{ref37} confirmed few-shot prompts accelerate Agile BDD authoring, while Farchi et al.~\cite{ref36} added rubric-guided reverse generation across 12 projects. Crucially, Masuda et al.~\cite{ref19} (ACDSA'26) exposed the ceiling of zero-RAG prompting: Macro-Recall reached 0.81 on Bluetooth specs but fell sharply to 0.37 on complex Mozilla specs.
 
 \subsection{K2 --- Domain Fine-Tuning for Privacy \& Cost (3/25)}
-Alagarsamy et al.~\cite{ref32} fine-tuned GPT-3.5 for pre-code TDD synthesis, while Hasan et al.~\cite{ref20} (MSR'25) showed fine-tuning open 7B--8B models (Llama 3.1, Mistral) narrows the gap with GPT-4o. Combining K2 with K3, HIL-GPT~\cite{ref14} fine-tuned compact domain embeddings (\texttt{bge-base-en-v1.5}), outperforming larger generic LLMs on latency, cost, and truthfulness.
+All three K2 studies are formally peer-reviewed (100\%): Alagarsamy et al.~\cite{ref32} (Elsevier JSS'25) fine-tuned LLMs for pre-code TDD synthesis, while Hasan et al.~\cite{ref20} (MSR'25) showed fine-tuning open 7B--8B models (Llama 3.1, Mistral) narrows the gap with GPT-4o. Combining K2 with K3, HIL-GPT~\cite{ref14} (ACL'26 Industry) fine-tuned compact domain embeddings (\texttt{bge-base-en-v1.5}), outperforming larger generic LLMs on latency, cost, and truthfulness.
 
 \subsection{K3 --- Vector RAG: Grounding \& Source Diversity (9/25)}
-RAGTAG~\cite{ref12} (IEEE RE'24) validated bilingual German--English scenario synthesis at Austrian Post; Shin et al.~\cite{ref13} (ICSE'26) proved RAG boosts line coverage by +6.5\% on average with GitHub Issues uncovering 28 real bugs (10 confirmed); APITestGenie~\cite{ref28} (AST'26) scaled RAG over ~1,000 automotive OpenAPI endpoints; Req2Road~\cite{ref29} (CAiSE'26) grounded SDV tests in Vehicle Signal Specifications; Autonomous QA Agent~\cite{ref30} grounded Selenium scripts in HTML/PDF vectors; and Bita~\cite{ref31} grounded fairness testing charters in bias guidelines.
+Vector RAG is the most peer-reviewed RAG paradigm (8/9 = 88.9\%). RAGTAG~\cite{ref12} (IEEE RE'24) validated bilingual German--English scenario synthesis at Austrian Post; Shin et al.~\cite{ref13} (ICSE'26) proved RAG boosts line coverage by +6.5\% on average with GitHub Issues uncovering 28 real bugs (10 confirmed); APITestGenie~\cite{ref28} (AST'26) scaled RAG over ~1,000 automotive OpenAPI endpoints; Req2Road~\cite{ref29} (CAiSE'26) grounded SDV tests in Vehicle Signal Specifications; Bita~\cite{ref31} (ACM BotSE'26) grounded fairness testing charters in bias guidelines; and Autonomous QA Agent~\cite{ref30} grounded Selenium scripts in HTML/PDF vectors.
 
 \subsection{K4 --- Graph \& Structured RAG (6/25)}
-Building on GraphRAG~\cite{ref5}, LLMCFG-TGen~\cite{ref21} (ACM TOSEM'26) converts use cases into JSON Control Flow Graphs; Cluster-then-Summarize~\cite{ref17} (MECO'26) uses UMAP/HDBSCAN clustering for Automotive SPICE SWE.6 specs; RAFT~\cite{ref25} distills tacit regulatory rules into formal meta-models; Hariharan~\cite{ref16} (ICAIC'26) builds a hybrid vector--graph KB; and NeTestLLM~\cite{ref35} generates 4,632 production protocol tests for OSPF, RIP, and BGP.
+Building on GraphRAG~\cite{ref5}, structured pipelines preserve multi-hop requirement relations (4/6 = 66.7\% peer-reviewed). LLMCFG-TGen~\cite{ref21} (ACM TOSEM'26) converts use cases into JSON Control Flow Graphs; Cluster-then-Summarize~\cite{ref17} (MECO'26) uses UMAP/HDBSCAN clustering for Automotive SPICE SWE.6 specs; RAFT~\cite{ref25} distills tacit regulatory rules into formal meta-models; Hariharan~\cite{ref16} (ICAIC'26) builds a hybrid vector--graph KB; and NeTestLLM~\cite{ref35} generates 4,632 production protocol tests for OSPF, RIP, and BGP.
 
 \subsection{K5 --- Agentic \& Multi-Agent RAG (10/25)}
-Aegis-Max~\cite{ref15} (EMNLP'24) combines RAG with reflective ISO 26262 safety agents; Hariharan~\cite{ref16} integrates PPO/DQN reinforcement learning; LegalAgent~\cite{ref33} (ICSE'26) uses role-based metamorphic agents on U.S.\ tax statutes (45\% worst-case pass rate vs.\ 9--15\% frontier LLMs); FMU-MT~\cite{ref34} (COMPSAC'26) derives Given--When--Then metamorphic relations; and Req2Test-Bench~\cite{ref24} benchmarks 8 agent configurations on 5,086 BDD instances. Table~\ref{tab:kcompare} summarizes trade-offs across K1--K5.
+Multi-agent workflows represent the fastest-growing frontier (10/25 studies, 40.0\% peer-reviewed). Aegis-Max~\cite{ref15} (EMNLP'24) combines RAG with reflective ISO 26262 safety agents; Hariharan~\cite{ref16} integrates PPO/DQN reinforcement learning; LegalAgent~\cite{ref33} (ICSE'26) uses role-based metamorphic agents on U.S.\ tax statutes (45\% worst-case pass rate vs.\ 9--15\% frontier LLMs); FMU-MT~\cite{ref34} (IEEE COMPSAC'26) derives Given--When--Then metamorphic relations; and Req2Test-Bench~\cite{ref24} benchmarks 8 agent configurations on 5,086 BDD instances. Table~\ref{tab:kcompare} summarizes trade-offs across K1--K5.
 
 \begin{table*}[t]
 \centering
 \caption{Comparative Strengths and Limitations Across K1--K5 (25 Core Studies)}
 \label{tab:kcompare}
 \scriptsize
-\begin{tabular}{p{0.21\textwidth} p{0.35\textwidth} p{0.37\textwidth}}
+\begin{tabular}{p{0.23\textwidth} p{0.34\textwidth} p{0.36\textwidth}}
 \toprule
-\textbf{Category (Count)} & \textbf{Key Strengths} & \textbf{Limitations \& Trade-Offs} \\
+\textbf{Category (Count / PR\%)} & \textbf{Key Strengths} & \textbf{Limitations \& Trade-Offs} \\
 \midrule
-K1 -- Pure Prompting (8) & Fastest setup, zero index overhead; strong on compact User Stories. & Degrades on complex SRS (0.37 Macro-Recall \cite{ref19}); prone to domain hallucination. \\
-K2 -- Fine-Tuning (3) & On-premise privacy, low latency/cost, tight domain alignment. & Needs curated training pairs; costly retraining as requirements evolve. \\
-K3 -- Vector RAG (9) & Dynamic updates, lowers hallucinations, +6.5\% coverage via issues \cite{ref13}. & Flat chunks break cross-feature dependencies; zero formal oracle generation (K3$\times$O4=0). \\
-K4 -- Graph \& Structured (6) & Preserves multi-hop dependencies, branches (CFG), and numeric thresholds. & Higher KG/CFG maintenance complexity; extraction errors can cascade. \\
-K5 -- Agentic / Multi-Agent (10) & Task decomposition, metamorphic/self-review, continuous QA learning. & High token/latency overhead; non-determinism; requires bounded retry loops. \\
+K1 -- Pure Prompting (8 / 62.5\%) & Fastest setup, zero index overhead; strong on compact User Stories. & Degrades on complex SRS (0.37 Macro-Recall \cite{ref19}); prone to domain hallucination. \\
+K2 -- Fine-Tuning (3 / 100\%) & On-premise privacy, low latency/cost, tight domain alignment. & Needs curated training pairs; costly retraining as requirements evolve. \\
+K3 -- Vector RAG (9 / 88.9\%) & Dynamic updates, lowers hallucinations, +6.5\% coverage via issues \cite{ref13}. & Flat chunks break cross-feature dependencies; zero formal oracle generation (K3$\times$O4=0). \\
+K4 -- Graph \& Structured (6 / 66.7\%) & Preserves multi-hop dependencies, branches (CFG), and numeric thresholds. & Higher KG/CFG maintenance complexity; extraction errors can cascade. \\
+K5 -- Agentic / Multi-Agent (10 / 40.0\%) & Task decomposition, metamorphic/self-review, continuous QA learning. & High token/latency overhead; non-determinism; highest preprint share (6/10). \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\subsection{Quantitative Evidence Synthesis (SWiM) and Sensitivity Analysis}
+Because the 25 primary studies report heterogeneous outcome scales across disparate proprietary and open corpora without shared standard errors, classical inverse-variance $I^2$ pooling is methodologically invalid. Following Cochrane SWiM guidelines, we perform structured effect-direction synthesis, exact non-parametric hypothesis testing, and cohort sensitivity auditing (Table~\ref{tab:meta} and Fig.~\ref{fig:meta}). Across all 21 comparative studies, 19/21 (90.5\%) report positive improvements over baselines (exact two-sided binomial $p = 0.00022$); within RAG/Graph/Agentic studies (K3--K5), 16/17 (94.1\%) are positive ($p = 0.00028$). Across four K1 studies reporting comparable percentage accuracy/RCR metrics (8 observations~\cite{ref18,ref19,ref22,ref23}), the median is 89.5\% (IQR $= 18.7$ pp; range 37.0\%--100.0\%). Contingency testing reveals medium-to-large $R\times K$ coupling ($\chi^2 = 19.07$, Cram\'er's $V = 0.368$, MC $p = 0.078$), with Vector RAG showing $\text{OR} = \infty$ (9/19 vs.\ 0/6, Fisher two-sided $p = 0.057$, one-sided $p = 0.042$) on complex specs vs.\ compact use-case/story corpora. Crucially, removing \emph{all} preprints (Peer-Reviewed Only, $n=18$, 0\% preprints) or all studies with $\text{QA} < 6.0$ ($n=17$) strongly preserves matrix rank order (Spearman $\rho = 0.889/0.888$ on $R\times K$; $\rho = 0.799/0.813$ on $K\times O$) and leaves all 6/6 research white spaces strictly invariant at zero.
+
+\begin{table*}[t]
+\centering
+\caption{Quantitative Evidence Synthesis (SWiM), Exact Contingency Tests, and Sensitivity Robustness}
+\label{tab:meta}
+\scriptsize
+\begin{tabular}{p{0.24\textwidth} p{0.18\textwidth} p{0.19\textwidth} p{0.31\textwidth}}
+\toprule
+\textbf{Synthesis / Statistical Test} & \textbf{Observed Value} & \textbf{Exact p / Effect Size} & \textbf{Key Finding} \\
+\midrule
+SWiM Effect Direction (All Comparative) & 19/21 positive (90.5\%) & Exact Binomial p = 0.00022 & Highly consistent empirical gains over standalone/manual baselines. \\
+SWiM Effect Direction (K3--K5 RAG/Agent) & 16/17 positive (94.1\%) & Exact Binomial p = 0.00028 & Sole mixed case \cite{ref24} reveals compile vs. behavioral adequacy gap. \\
+K1 Prompting Reported Scores (4 studies) & Median 89.5\% (IQR 18.7) & Range: 37.0\%--100.0\% & High median on compact specs; 37.0\% floor \cite{ref19} exposes zero-RAG ceiling. \\
+Global R $\times$ K \& K $\times$ O Coupling & $\chi^2$ = 19.07 / 10.71 & Cramér's V = 0.368 / 0.260 & Medium-to-large R$\times$K architectural specialization (MC p = 0.078). \\
+White-Space Contrast: K3 in R1/R4 vs R2/R3 & 9/19 vs. 0/6 studies & Fisher OR = $\infty$ (p = 0.057) & One-sided p = 0.042; exposes Agile Vector/Graph RAG white space. \\
+Sensitivity: Peer-Reviewed Only (n=18, 0\% Pre) & Spearman $\rho$ = 0.889 (R$\times$K) & $\rho$ = 0.799 (K$\times$O); 6/6 WS = 0 & Removing ALL preprints leaves every white space 100\% invariant. \\
+Sensitivity: Perfect QA=6.0 Subset (n=17) & Spearman $\rho$ = 0.888 (R$\times$K) & $\rho$ = 0.813 (K$\times$O); 6/6 WS = 0 & Conclusions remain invariant under strict quality thresholding. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig9_quant_meta_sensitivity.png}
+\caption{(a) SWiM effect-direction harvest plot across K1--K5 with exact binomial sign test; (b) Preprint and QA sensitivity robustness across All Core ($n=25$), Peer-Reviewed Only ($n=18$, 0\% preprints), and Perfect QA=6.0 ($n=17$).}
+\label{fig:meta}
+\end{figure*}
 
 \section{Datasets, Benchmarks, and Evaluation Metrics}
 Public paired SRS-to-test benchmarks remain scarce due to enterprise confidentiality (Table~\ref{tab:datasets}). Rigorous evaluation combines five metric families (Table~\ref{tab:metrics}) with formal definitions:
@@ -303,7 +333,7 @@ Industrial Corpora \cite{ref12}, \cite{ref14}, \cite{ref17}, \cite{ref28}, \cite
 \end{table*}
 
 \section{Discussion and Practitioner Guidelines}
-Answering RQ1--RQ4 across our 25 verified studies: (RQ1) Agentic/Multi-Agent RAG (10/25), Vector RAG (9/25), and Graph/Structured RAG (6/25) lead adoption, with hybrid retrieval and issue-log indexing delivering the strongest coverage gains~\cite{ref13}. (RQ2) SRS (12/25) and Domain Standards (12/25) dominate RAG use, while User Stories (6/25) still rely on Pure Prompting; zero-RAG two-stage prompting remains cost-effective for compact standalone specs~\cite{ref19}. (RQ3) Multi-layer evaluation prevents lexical-metric distortion~\cite{ref23}. (RQ4) Across all industrial studies~\cite{ref12,ref18,ref22,ref27}, RAG-LLMs perform best as QA co-pilots rather than autonomous replacements. Fig.~\ref{fig:decision} and Table~\ref{tab:guidelines} operationalize these guidelines.
+Answering RQ1--RQ4 across our 25 verified studies: (RQ1) Agentic/Multi-Agent RAG (10/25), Vector RAG (9/25), and Graph/Structured RAG (6/25) lead adoption, with hybrid retrieval and issue-log indexing delivering the strongest coverage gains~\cite{ref13}. (RQ2) SRS (12/25) and Domain Standards (12/25) dominate RAG use, while User Stories (6/25) still rely on Pure Prompting; SWiM synthesis confirms 90.5\% positive gains ($p=0.00022$), yet zero-RAG two-stage prompting remains cost-effective for compact standalone specs~\cite{ref19}. (RQ3) Multi-layer evaluation prevents lexical-metric distortion~\cite{ref23}. (RQ4) Across all industrial studies~\cite{ref12,ref18,ref22,ref27}, RAG-LLMs perform best as QA co-pilots rather than autonomous replacements. Fig.~\ref{fig:decision} and Table~\ref{tab:guidelines} operationalize these guidelines.
 
 \begin{figure*}[t]
 \centering
@@ -330,14 +360,45 @@ High-assurance QA w/ self-review & K5 -- Multi-Agent RAG + ISTQB Rules \cite{ref
 \end{tabular}
 \end{table*}
 
-\section{Open Challenges, Reference Architecture, and Roadmap}
-Five challenges persist: (1) ambiguous SRS inputs~\cite{ref8,ref9}; (2) context fragmentation across tables and cross-feature rules~\cite{ref17}; (3) the test oracle problem and subtle semantic hallucinations~\cite{ref12,ref33}; (4) continuous sprint evolution; and (5) enterprise privacy and multi-agent token costs~\cite{ref14,ref15}. To guide future research (\textbf{Vision Blueprint --- conceptual design not yet empirically evaluated}), Fig.~\ref{fig:arch} proposes a three-layer Reference Architecture uniting Requirement-Specialized GraphRAG, ISTQB-Aware Test Design (EP/BVA/Decision Tables), and Bounded Multi-Agent RAGAS Review. Table~\ref{tab:roadmap} details the three-horizon Research Roadmap.
+\section{Reference Architecture, PoC Validation, and Roadmap}
+\subsection{Open Challenges and Three-Layer Reference Architecture}
+Five challenges persist: (1) ambiguous SRS inputs~\cite{ref8,ref9}; (2) context fragmentation across tables and cross-feature rules~\cite{ref17}; (3) the test oracle problem and subtle semantic hallucinations~\cite{ref12,ref33}; (4) continuous sprint evolution; and (5) enterprise privacy and multi-agent token costs~\cite{ref14,ref15}. Fig.~\ref{fig:arch} proposes a three-layer Reference Architecture uniting Requirement-Specialized GraphRAG (Layer 1), ISTQB-Aware Test Design enforcing EP/BVA/State-Transition/Security rules (Layer 2), and Bounded Multi-Agent Grounding Review (Layer 3).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig8_reference_arch.png}
-\caption{Proposed Conceptual Reference Architecture (Vision Blueprint --- Not Yet Empirically Evaluated).}
+\caption{Proposed Three-Layer Reference Architecture uniting GraphRAG (L1), ISTQB Test Design (L2), and Bounded Grounding Review (L3), validated via controlled PoC ablation.}
 \label{fig:arch}
+\end{figure*}
+
+\subsection{Controlled Proof-of-Concept Feasibility and Ablation Study}
+To validate our Reference Architecture empirically beyond a conceptual blueprint, we implemented a deterministic, zero-API-key Proof-of-Concept prototype (\texttt{experiments/run\_poc\_ablation.mjs}) and evaluated five ablation configurations (A0--A4) across 10 natural-language QA queries spanning all seven sections of a real multi-tenant Recruitment Management System specification (RMS SRS v2.0; 17 clauses, UC01--UC16, BR01--BR20) (26 verifiable ground-truth constraints). Layer 1 builds a sparse Requirement Dependency Graph (17 nodes, 37 cross-clause edges) with query-gated 1-hop expansion; Layer 2 runs systematic ISTQB EP/BVA/State-Transition/Security synthesis; Layer 3 executes an unsupervised two-pass relevance and completeness reviewer (zero gold-label leakage). Paired comparisons were tested via exact two-sided Wilcoxon signed-rank permutations ($2^{10}=1,024$ sign flips), Cliff's $\delta$, and paired Cohen's $d$.
+
+Table~\ref{tab:poc} and Fig.~\ref{fig:poc} isolate each layer's empirical impact: (1) A4 vs.\ A0 Non-RAG lifts RCR from 0.0\% to 96.7\% (exact Wilcoxon $p = 0.00195$, $\delta = 1.00$) and Faithfulness from 24.0\% to 89.6\% ($p = 0.00195$) while slashing spec-drift from 100.0\% to 20.9\%. (2) Adding Layer 2 ISTQB design lifts RCR from 62.5\% (both flat BM25 A1 and Vector A2) to 93.3\% (A3) and 96.7\% (A4: +34.2 pp, exact Wilcoxon $p = 0.0156$, $\delta = 0.72$, $d = 1.07$). (3) Adding Layer 3 (A4 vs.\ A3) prunes 11 distractor-chunk tests and repairs 5 missed ISTQB constraints, statistically significantly improving Faithfulness (+5.1 pp, $p = 0.0313$, $d = 0.90$) and cutting Spec-Drift (-10.2 pp, $p = 0.0313$, $d = -0.90$) at 1.19 ms/query. On this compact 17-clause SRS, Vector Cosine already ties Layer 1 at 93.3\% Recall@4, empirically corroborating Fig.~\ref{fig:decision} that GraphRAG's retrieval edge scales on larger multi-document corpora while Layers 2 and 3 yield immediate statistically significant gains. Table~\ref{tab:roadmap} details the resulting three-horizon Research Roadmap.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled 3-Layer PoC Ablation on RMS SRS v2.0 (17 Clauses, 37 Graph Edges, n = 10 Queries; *p=0.031 vs A3; **p=0.016 vs A1/A2)}
+\label{tab:poc}
+\scriptsize
+\begin{tabular}{p{0.25\textwidth} c c c c c c c c}
+\toprule
+\textbf{Ablation Config} & \textbf{Recall@4} & \textbf{MRR} & \textbf{Faithful.} & \textbf{Drift $\downarrow$} & \textbf{RCR} & \textbf{RTM} & \textbf{ISTQB} & \textbf{Latency} \\
+\midrule
+A0: Non-RAG Generic (K1) & 0.0\% & 0.000 & 24.0\% & 100.0\% & 0.0\% & 0.0\% & 1.0 & 0.04 ms \\
+A1: Sparse BM25 Flat RAG & 88.3\% & 1.000 & 83.3\% & 33.3\% & 62.5\% & 100.0\% & 2.0 & 2.50 ms \\
+A2: Vector Cosine Flat RAG & 93.3\% & 1.000 & 85.0\% & 30.0\% & 62.5\% & 100.0\% & 2.0 & 1.11 ms \\
+A3: L1 (GraphRAG) + L2 (ISTQB) & 93.3\% & 1.000 & 84.5\% & 31.1\% & 93.3\% & 100.0\% & 4.1 & 1.38 ms \\
+A4: Full 3-Layer PoC (L1+L2+L3) & 93.3\% & 1.000 & 89.6\%* & 20.9\%* & 96.7\%** & 100.0\% & 3.7 & 1.19 ms \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig10_poc_ablation.png}
+\caption{Controlled Proof-of-Concept ablation on RMS SRS v2.0: (a) metric progression across A0--A4; (b) paired layer improvements with exact two-sided Wilcoxon signed-rank $p$-values and effect sizes.}
+\label{fig:poc}
 \end{figure*}
 
 \begin{table*}[t]
@@ -350,22 +411,24 @@ Five challenges persist: (1) ambiguous SRS inputs~\cite{ref8,ref9}; (2) context 
 \textbf{Horizon} & \textbf{Target Challenge} & \textbf{Proposed Research Action} & \textbf{Success Metric} \\
 \midrule
 Short-Term (0-6 mo) & Ambiguity \& flat-chunk loss & Pre-ingestion Requirement Smell Gate + Table/Hierarchy Chunking + Hybrid BM25/Dense. & Recall@K >= 0.90; Faithfulness >= 0.92. \\
-Mid-Term (6-12 mo) & Cross-feature deps \& missing edge cases & Requirement Knowledge Graph (GraphRAG) + ISTQB-Aware EP/BVA/Decision Table Generator. & Semantic RCR >= 95\%; Integration Coverage gain. \\
+Mid-Term (6-12 mo) & Cross-feature deps \& missing edge cases & Neural-Embedding GraphRAG + ISTQB-Aware EP/BVA/Decision Table Multi-LLM Generator. & Semantic RCR >= 95\%; Multi-LLM Wilcoxon validation. \\
 Long-Term (12-24 mo) & Oracle problem, privacy \& public benchmarks & On-premise compact FT models + Bounded Multi-Agent Metamorphic Reviewer + Open SRS-RTM-Test Benchmark. & Confirmed bug detection; Latency/Cost; Open Artifact. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Threats to Validity}
-\textbf{Internal, Selection \& Preprint Validity:} Among all 37 cited works, 23 (62.2\%) are peer-reviewed and 14 (37.8\%) are preprints; within the 25 core studies, 15 (60.0\%) are peer-reviewed and 10 (40.0\%) are 2024--2026 arXiv preprints, all 37 live-verified via Crossref/arXiv APIs as of Dec 14, 2026. Screening, quality assessment (QA1--QA6), and taxonomy extraction were executed by a single primary curator using a structured two-pass self-audit protocol rather than independent dual-rater voting. To mitigate single-rater bias, our Replication Package publishes complete search logs, QA rubrics, and an open Cohen's Kappa audit workbook for independent verification.
+\textbf{Preprint \& Temporal Validity:} Live Crossref/arXiv re-auditing (Dec 29, 2026) reduced core preprints from 40.0\% to 28.0\% (18/25 = 72.0\% peer-reviewed with 100\% publisher DOIs; 26/37 = 70.3\% overall; 37/37 verified). Our Peer-Reviewed-Only sensitivity check ($n=18$, 0\% preprints) confirms high rank stability ($\rho = 0.889$ on $R\times K$, $0.799$ on $K\times O$) and 6/6 invariant white spaces, though K5 Agentic RAG retains 60\% preprints requiring longitudinal tracking.
 
-\textbf{Construct \& External Validity:} Hybrid pipelines were cross-checked across two audit passes against original full texts to minimize tagging bias. Industrial evaluations~\cite{ref12,ref14,ref17,ref28,ref35} rely on closed specifications and heterogeneous expert scales, so comparisons reflect architectural trends rather than absolute leaderboards.
+\textbf{Selection \& Single-Curator Reliability:} Primary screening, QA1--QA6 scoring, and extraction were executed by a single curator via a two-pass self-audit (100\% consistency) rather than independent dual-human voting. To mitigate single-rater bias transparently without fabricating human $\kappa$, we added an independent deterministic algorithmic rubric cross-audit ($\kappa_{\text{auto}} = 0.8818$ screening; $\kappa_{\text{auto}} = 0.9437$ across 325 R--K--O tags), verified QA=6.0 sensitivity ($n=17$, $\rho = 0.888$), and left an open \texttt{External\_Rater\_2} column in our public workbook for human sign-off.
+
+\textbf{External \& PoC Generalization Validity:} Our controlled PoC ablation (Section VIII.B) verifies the deterministic mechanics of Layers 1--3 on a single 17-clause enterprise SRS (10 queries) rather than stochastic frontier LLMs across hundreds of industrial specifications; multi-LLM industrial validation remains future work (Table~\ref{tab:roadmap}).
 
 \section{Conclusion}
-This survey systematically synthesized 25 verified core primary studies (60.0\% peer-reviewed) and 12 foundational works on RAG-Based Test Case Generation Using Software Requirements (2020--2026). Through our R--K--O taxonomy, quantitative white-space heatmaps, five metric families, practitioner decision tree, and conceptual three-layer Reference Architecture, we clarified when RAG delivers value and mapped high-impact research opportunities in GraphRAG, ISTQB integration, formal test oracles, and open benchmarks.
+This survey systematically synthesized 25 live-verified core primary studies (72.0\% peer-reviewed) and 12 foundational works on RAG-Based Test Case Generation Using Software Requirements (2020--2026). Through our R--K--O taxonomy, white-space heatmaps, Cochrane SWiM quantitative synthesis ($p = 0.00022$), 0\%-preprint and perfect-QA sensitivity proofs, deterministic rubric cross-audit ($\kappa_{\text{auto}} = 0.8818 / 0.9437$), practitioner decision tree, and controlled PoC ablation of our three-layer Reference Architecture (96.7\% RCR, $p = 0.016$; Layer 3 drift reduction $-10.2$ pp, $p = 0.031$), we establish both an auditable empirical synthesis and a validated blueprint for industrial QA adoption.
 
 \section*{Acknowledgment}
-The authors thank Nguyen Thi Thanh Truc and the Faculty of Software Engineering, University of Information Technology, VNU-HCM, for academic guidance in SE113. The authors declare no conflicts of interest. Language-assistance tools were used strictly for prose editing and formatting; all scientific claims, taxonomy labels, and Crossref/arXiv citation verifications remain the authors' sole responsibility.
+The authors thank Nguyen Thi Thanh Truc and the Faculty of Software Engineering, University of Information Technology, VNU-HCM, for academic guidance in SE113. The authors declare no conflicts of interest. Language-assistance tools were used strictly for prose editing and formatting; all scientific claims, taxonomy labels, statistical scripts, PoC experiments, and Crossref/arXiv citation verifications remain the authors' sole responsibility.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

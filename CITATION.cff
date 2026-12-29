@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this replication package or taxonomy dataset, please cite it as below."
+message: "If you use this replication package, taxonomy dataset, or PoC ablation scripts, please cite it as below."
 title: "RAG-Based Test Case Generation Using Software Requirements: A Systematic Survey (Replication Package)"
+version: "2.0.0"
 type: dataset
-date-released: 2026-12-14
+date-released: 2026-12-29
 authors:
   - family-names: Phan
     given-names: Viet Thien
@@ -28,5 +29,7 @@ keywords:
   - Test Case Generation
   - Software Requirements
   - Requirements-Based Testing
+  - GraphRAG
+  - Quantitative Evidence Synthesis
   - Systematic Survey
   - PRISMA
